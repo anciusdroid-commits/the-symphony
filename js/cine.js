@@ -38,7 +38,7 @@ const amb=document.createElement('canvas');amb.id='amb';amb.width=64;amb.height=
 let ambSrc=null;
 function ambFor(s){ambSrc=null;const off=!s||s.classList.contains('ci')||s.classList.contains('full')||s.dataset.kind==='film'||s.dataset.kind==='impossible';
   if(!off)ambSrc=s.querySelector('.tile video,.fig video,.stage img,.tile img,.fo-m video,video,img:not(.logo)');body.classList.toggle('amb-on',!!ambSrc)}
-setInterval(()=>{const m=ambSrc;if(!m)return;try{if(m.tagName==='VIDEO'&&m.readyState<2)return;if(m.tagName==='IMG'&&!m.complete)return;ax.globalAlpha=.35;ax.drawImage(m,0,0,64,36)}catch(e){}},300);
+setInterval(()=>{const m=ambSrc;if(!m||innerWidth<820)return;try{if(m.tagName==='VIDEO'&&m.readyState<2)return;if(m.tagName==='IMG'&&!m.complete)return;ax.globalAlpha=.35;ax.drawImage(m,0,0,64,36)}catch(e){}},300);
 const streak=mk('div','streak'),cflash=mk('div','cflash'),grain=mk('div','grain');
 const lbT=mk('div',null,'lbox t'),lbB=mk('div',null,'lbox b');
 const toast=mk('div','acttoast'),ctoast=mk('div','ctoast'),dethint=mk('div','dethint');dethint.textContent='+ details · D';
@@ -241,6 +241,8 @@ addEventListener('wheel',e=>{const br=e.target.closest&&e.target.closest('.brief
   gsap.killTweensOf(im);const hid=briefHid(im);
   const y=gsap.getProperty(im,'y')||0;gsap.to(im,{y:Math.min(0,Math.max(-hid,y-e.deltaY*1.1)),duration:.35,ease:'power2.out',overwrite:true})},{capture:true,passive:false});
 
+/* safety: if a page change ever gets stuck half-way (an error mid-transition), unlock after 2.5 s */
+let busySince=0;setInterval(()=>{if(busy){if(!busySince)busySince=Date.now();else if(Date.now()-busySince>2500){busy=false;busySince=0}}else busySince=0},500);
 /* idle: the controls fade away when nobody touches the mouse */
 let idleT=0;const wake=()=>{body.classList.remove('ui-idle');clearTimeout(idleT);idleT=setTimeout(()=>body.classList.add('ui-idle'),2500)};
 addEventListener('mousemove',wake,{passive:true});addEventListener('pointerdown',wake,{passive:true});wake();

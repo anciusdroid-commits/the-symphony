@@ -359,7 +359,7 @@ document.querySelector('.chips').innerHTML=SKILLS.map(s=>`<span class="${HOT.has
 (function(){const cv=document.createElement('canvas');cv.id='dust';document.body.prepend(cv);const x=cv.getContext('2d');let W,H,P=[];
  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
  for(let i=0;i<46;i++)P.push({x:Math.random(),y:Math.random(),r:2+Math.random()*5,v:.00005+Math.random()*.00018,a:.06+Math.random()*.22});
- (function f(){requestAnimationFrame(f);x.clearRect(0,0,W,H);x.fillStyle='#00DA74';for(const p of P){p.y-=p.v*16;if(p.y<-.05)p.y=1.05;x.globalAlpha=p.a;const cx=p.x*W,cy=p.y*H,r=p.r;x.beginPath();for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.fill()}})();})();
+ (function f(){requestAnimationFrame(f);if(innerWidth<820)return;x.clearRect(0,0,W,H);x.fillStyle='#00DA74';for(const p of P){p.y-=p.v*16;if(p.y<-.05)p.y=1.05;x.globalAlpha=p.a;const cx=p.x*W,cy=p.y*H,r=p.r;x.beginPath();for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.fill()}})();})();
 
 /* turntables */
 const TURNS={};

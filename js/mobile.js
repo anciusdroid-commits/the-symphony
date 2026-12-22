@@ -7,6 +7,9 @@ if(!touch&&!phone)return;
 document.body.classList.add('touch');
 const key=k=>dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
 
+/* on a phone the details are always shown, so one swipe = one page (no hidden step that looks like the page is stuck) */
+const openAll=()=>document.querySelectorAll('.scene.on').forEach(s=>{if(s.querySelector('.cine-det')&&!s.classList.contains('det-open'))s.classList.add('det-open')});
+new MutationObserver(openAll).observe(document.getElementById('app')||document.body,{subtree:true,attributes:true,attributeFilter:['class']});openAll();
 /* wording for fingers */
 const ct=document.querySelector('.cur-txt span');if(ct)ct.innerHTML='Tap to raise the curtain';
 
