@@ -53,3 +53,50 @@
 .fo-portrait .fo-count b{font-size:42px}
 .fo-portrait .fo-count small{font-size:10px}
 .fo-portrait .fo-lane .say{display:none}
+/* 23 Dec: 720p take → Topaz → 4K, before the masters */
+.fanout .fo-m.fo-s{border-color:#FFB84D;box-shadow:0 0 50px rgba(255,184,77,.28);z-index:5}
+.fanout .fo-s .fo-ml b{color:#FFB84D}
+.fanout .fo-s.chip .fo-ml{display:none}
+.fanout .fo-u{position:absolute;border:2px solid #00DA74;box-shadow:0 0 70px rgba(0,218,116,.35);background:#000;z-index:4;overflow:hidden}
+.fanout .fo-u video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fanout .fo-u i,.upscale .up-v i{position:absolute;top:0;bottom:0;width:10%;opacity:0;background:linear-gradient(90deg,transparent,rgba(0,218,116,.5) 70%,#d8ffe9 98%,transparent);pointer-events:none}
+.fanout .fo-ul{position:absolute;left:14px;bottom:12px;padding:6px 12px;background:rgba(8,12,24,.78);font-size:clamp(14px,1.1vw,20px);letter-spacing:.08em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fanout .fo-ul b{color:#00DA74;margin-right:.6em;text-transform:uppercase}
+.fanout .fo-from{position:absolute;z-index:4;line-height:1.25;white-space:nowrap;font-size:clamp(13px,.95vw,17px);letter-spacing:.06em;color:#fff}
+.fanout .fo-from b{color:#FFB84D;font-size:1.25em;margin-right:.4em}.fanout .fo-from em{display:block;font-style:normal;font-weight:800;color:#00DA74}
+.fanout .m9.side .fo-ml{left:50%;transform:translateX(-50%)}
+.fo-portrait .fo-from{display:none}
+/* page "From 720p to 4K" */
+.tile.upscale{background:radial-gradient(ellipse at 32% 45%,#121a33 0%,#080c18 72%);cursor:pointer}
+.upscale .up-4k{position:absolute;border:2px dashed rgba(0,218,116,.75)}
+.upscale .up-4k i{position:absolute;background:rgba(0,218,116,.35)}
+.upscale .up-4k i.v{top:0;bottom:0;width:1px}.upscale .up-4k i.h{left:0;right:0;height:1px}
+.upscale .up-4k span{position:absolute;left:14px;top:12px;font-size:clamp(15px,1.15vw,21px);letter-spacing:.08em;font-weight:800;color:#00DA74}
+.upscale .up-v{position:absolute;border:2px solid #FFB84D;box-shadow:0 0 50px rgba(255,184,77,.3);background:#000;overflow:hidden;transition:border-color .6s,box-shadow .6s}
+.upscale.up-done .up-v{border-color:#00DA74;box-shadow:0 0 80px rgba(0,218,116,.35)}
+.upscale .up-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.upscale .up-v u{position:absolute;right:10px;top:10px;width:44px;height:44px;line-height:44px;text-align:center;text-decoration:none;font-size:26px;font-weight:900;border-radius:50%;background:#00DA74;color:#06120c}
+.upscale .up-res{position:absolute;display:flex;align-items:baseline;justify-content:center;gap:24px;white-space:nowrap}
+.upscale .up-res b{font-size:calc(var(--fs)*2.5);font-weight:900;color:#FFB84D;font-variant-numeric:tabular-nums;line-height:1.1;transition:color .6s}
+.upscale.up-done .up-res b{color:#00DA74}
+.upscale .up-res small{font-size:calc(var(--fs)*1.25);color:#fff}
+.upscale .up-st{position:absolute;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.upscale .up-st li{display:flex;gap:20px;align-items:flex-start;border-left:3px solid rgba(255,255,255,.18);padding-left:20px;transition:border-color .4s}
+.upscale .up-st li.on{border-color:#00DA74}
+.upscale .up-st em{font-style:normal;font-weight:900;font-size:calc(var(--fs)*2);line-height:1;color:#00DA74;min-width:1em}
+.upscale .up-st b{display:block;line-height:1.2;font-size:calc(var(--fs)*.95);letter-spacing:.2em;text-transform:uppercase;color:#00DA74}
+.upscale .up-st strong{display:block;font-size:calc(var(--fs)*2);font-weight:900;text-transform:uppercase;line-height:1.1;color:#fff}
+.upscale .up-st p{margin:0;font-size:calc(var(--fs)*1.12);line-height:1.3;color:#dfe4f2}
+.up-port .up-st{gap:12px}.up-port .up-st p{display:none}.up-port .up-res{gap:12px}
+
+/* 23 Dec · the reframe, 16:9 → 9:16 */
+.fanout .fo-src{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+.fanout .fo-clip{position:absolute;inset:0;overflow:hidden}
+.fanout .fo-clip canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fanout .fo-crop{position:absolute;top:0;bottom:0;border:3px solid #ff5c5c;box-shadow:0 0 0 4000px rgba(4,6,14,.72)}
+.fanout .m9{transition:border-color .5s,box-shadow .5s}
+.fanout .m9.cut{border-color:#ff5c5c;box-shadow:0 0 60px rgba(255,92,92,.3)}
+.fanout .fo-bad,.fanout .fo-good{position:absolute;left:-23px;top:-23px;width:46px;height:46px;line-height:46px;text-align:center;border-radius:50%;font-size:26px;font-weight:900;background:#ff5c5c;color:#fff;z-index:3}
+.fanout .fo-good{background:#00DA74;color:#06120c}
+.fanout .m9.cut .fo-ml{visibility:hidden}
+.fo-portrait .fo-bad,.fo-portrait .fo-good{width:34px;height:34px;line-height:34px;font-size:19px;left:-17px;top:-17px}
