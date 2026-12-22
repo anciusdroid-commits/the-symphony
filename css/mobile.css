@@ -1,0 +1,155 @@
+/* v3 · phone layout (portrait). Desktop is untouched: everything sits inside the media queries.
+   Pages scroll vertically, swipe left/right turns the page (js/mobile.js). */
+@media (max-width:820px){
+  html,body{height:100dvh}
+  header{height:52px;padding:0 16px}
+  header img{height:15px}
+  header .meta{font-size:10px;letter-spacing:.12em;max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sound{top:auto;bottom:16px;left:16px;transform:none;font-size:10px;padding:10px 12px}
+  nav,#dethint,#dust,#grain,#amb,#ambv,.hexbg{display:none!important}
+  .arrows{top:auto;bottom:12px;right:12px;transform:none;flex-direction:row;gap:8px}
+  .arrows button{width:46px;height:46px}
+  body.ui-idle #sound,body.ui-idle .arrows{opacity:1!important}
+  .lbox{display:none}
+  #acttoast{left:16px!important;top:60px!important;font-size:11px!important;padding:7px 12px!important;letter-spacing:.3em}
+  #ctoast{top:60px;right:16px}
+
+  /* every content page scrolls inside itself */
+  .scene.prac,.scene.char,.scene.bill,.scene.wall,.scene.full,.scene.impossible{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;align-items:stretch}
+
+  /* intro / curtain */
+  .ci .ci-cond{height:30vh;bottom:-1vh}
+  .ci .ci-cond.l{left:-6vw}.ci .ci-cond.r{right:-6vw}
+  .ci .ci-txt{padding:0 6vw;gap:1.8vh}
+  .ci .logo{height:28px}
+  .ci .ci-kick{font-size:12px;letter-spacing:.35em}
+  .ci h1{font-size:clamp(34px,10.5vw,56px)}
+  .ci p{font-size:11px;letter-spacing:.14em;line-height:1.6}
+  .ci .go{font-size:13px;padding:14px 26px}
+  .ci .cur-txt img{height:28px}
+  .ci .cur-txt span{font-size:12px;letter-spacing:.3em}
+  .ci .cur-val{height:10vh}
+  .intro h1{font-size:clamp(36px,11vw,60px)}
+  .intro p{font-size:15px}
+
+  /* full-bleed pages (the orchestra, all together, the screen) */
+  .scene.full{flex-direction:column;justify-content:flex-start;padding:70px 0 90px}
+  .full .img,.full video{position:fixed}
+  .full .shade{position:fixed;background:linear-gradient(180deg,rgba(22,29,51,.55) 0%,rgba(22,29,51,.9) 55%,rgba(22,29,51,.96) 100%)!important}
+  .full .copy{margin:0 6vw;max-width:none;gap:14px}
+  .full h2{font-size:clamp(34px,10vw,54px)}
+  .full p{font-size:16px!important;line-height:1.5}
+  .full .tag{display:none}
+  .full .brief{position:relative!important;right:auto!important;top:auto!important;margin:26px auto 0!important;width:88vw!important;height:64vh!important;flex:none}
+
+  /* characters */
+  .scene.char{display:block;padding:52px 0 96px}
+  .char .bigname{font-size:36vw;top:30vh;opacity:.6}
+  .char .left{position:relative;width:100vw;height:56vh}
+  .char .fig,.char .fig.orbit{left:50vw;height:56vh;bottom:0}
+  .char .floor{display:none}
+  .char .src{display:none}
+  .char .right{position:relative;left:auto!important;right:auto!important;top:auto;bottom:auto;width:100vw!important;box-sizing:border-box;padding:10px 6vw 20px!important;gap:12px;zoom:1!important}
+  .char .right>*{max-width:100%}
+  .char .idx{font-size:11px}
+  .char h2{font-size:clamp(30px,10.5vw,54px)!important;line-height:1}
+  .char h2 small{font-size:14px!important}
+  .char .simple{font-size:17px!important;line-height:1.5;max-width:none!important;margin:0!important}
+  .char ul,.char ul.two{grid-template-columns:1fr!important;max-width:none!important;width:auto;gap:9px!important}
+  .char li,.char ul.two li{font-size:15px!important;padding-left:22px}
+  .char .chips span,.chips span{font-size:11px;padding:4px 7px}
+
+  /* practice pages */
+  .scene.prac{display:block;padding:66px 4vw 100px}
+  .prac .ph{gap:6px;margin-bottom:14px}
+  .prac .kick{font-size:11px!important;letter-spacing:.24em}
+  .prac h3{font-size:clamp(26px,8vw,40px)!important}
+  .prac .cap{font-size:15px!important;max-width:none!important;line-height:1.45}
+  .prac .big b{font-size:44px}
+  .prac .grid,.prac .grid.g1,.prac .grid.g2,.prac .grid.g3,.prac .grid.g4,.prac .grid.np,.prac .grid.b2v,.prac .grid.mv{display:grid;grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:auto;flex:none;gap:10px}
+  .prac .grid.wall,.prac .grid.wall6,.prac .grid.sb,.prac .grid.sheets{display:grid;grid-template-columns:repeat(2,1fr)!important;grid-template-rows:none!important;grid-auto-rows:auto;gap:8px}
+  .prac .grid>.tile{grid-row:auto!important;grid-column:auto!important;min-height:0;aspect-ratio:16/10}
+  .prac .grid.wall>.tile,.prac .grid.wall6>.tile,.prac .grid.sheets>.tile{aspect-ratio:3/4}
+  .prac .grid.sb>.tile{aspect-ratio:16/10}
+  .prac .grid.sb .tile.ver.evc,.prac .grid.sb .tile.ver.evc.w4{grid-column:1/-1!important}
+  .prac .grid>.tile:has(.code),.prac .grid>.tile.aud,.prac .grid>.tile.cuts,.prac .grid>.tile.formats,.prac .grid>.tile.cities,.prac .grid>.tile.clock{aspect-ratio:auto;min-height:220px}
+  .prac .code,.tile .code,.prac .grid.np .code{font-size:11.5px!important;line-height:1.45!important;max-height:62vh;overflow:auto;padding:12px 14px!important}
+  .tile .lab{font-size:11px}
+  .pipe{position:relative;left:auto;right:auto;bottom:auto;margin-top:18px;flex-wrap:wrap;gap:4px}
+  .pipe span{font-size:9px;padding:3px 6px}
+
+  /* one-tile pages (specials): the tile grows with its content */
+  .prac .grid.g1>.tile{aspect-ratio:auto;min-height:62vh}
+  .six{grid-template-columns:1fr!important;grid-template-rows:none!important;height:auto!important;gap:18px}
+  .six h4{font-size:16px}.six p{font-size:14px}.six .nb{font-size:32px}.six .md pre{font-size:10px}
+  .tile.syn{min-height:128vw!important}
+  .syn .orb{width:24vw;top:84%}.syn .orb b{font-size:16px}.syn .orb small{font-size:8px;letter-spacing:.1em}
+  .syn .prob{width:92%;top:3%;font-size:17px}
+  .syn .say{width:44%;top:34%;font-size:12.5px;padding:8px 10px}
+  .syn .braid{left:6%;right:6%;width:88%;top:30%;height:44%}
+  .pbuild{grid-template-columns:1fr!important;grid-template-rows:auto!important;height:auto!important}
+  .pbuild .pbl{height:56vh}.pbuild .pcode{font-size:12px;padding:14px 14px 70px}
+  .pbuild .pbr{grid-template-rows:auto!important}.pbuild .pvid{aspect-ratio:16/9}.pbuild .pnote{font-size:14px}
+  .aetl .top{grid-template-columns:1fr!important;height:auto!important}
+  .aetl video{width:100%!important;height:auto!important}
+  .aetl .nums{grid-template-columns:repeat(3,1fr)}.aetl .nums b{font-size:24px}
+  .tile.aetl{min-height:90vh!important}
+  .onecomp{grid-template-columns:1fr!important;grid-template-rows:auto!important;height:auto!important}
+  .onecomp .oc{aspect-ratio:16/9}.onecomp .oc.v{aspect-ratio:9/16;max-height:70vh;width:auto;margin:0 auto}
+  .onecomp .ocs{grid-template-rows:auto!important;grid-template-columns:1fr 1fr}
+  .onecomp .ocbar{grid-column:auto!important;flex-wrap:wrap;gap:10px;font-size:12px}
+  .clock{grid-template-columns:1fr 1fr!important;padding:20px 4vw!important;gap:18px 14px!important}
+  .tree .cols3{grid-template-columns:1fr!important}.tree .grp{overflow:visible}
+  .tree .path{flex-wrap:wrap;font-size:13px}
+  /* full-bleed specials keep their own box */
+  .prac[data-special="fanout"] .grid{position:relative;inset:auto;height:72vh;display:block}
+  .abcd .ab-top{flex-direction:column;gap:12px}
+  .abcd .ab-vid{height:auto;width:100%;max-width:none}
+  .abcd .ab-big>b{font-size:72px}
+  .abcd .ab-big h4{font-size:22px}.abcd .ab-big p{font-size:14px}
+  .abcd .ab-track{margin-left:62px}
+  .abcd .ab-k{width:56px;font-size:9px;letter-spacing:.06em;margin-right:6px}.abcd .ab-k b{font-size:15px}
+  .abcd .ab-sp span{font-size:9px}
+  .prac .grid>.tile.abcd{aspect-ratio:auto}
+
+  /* bill, wall, impossible */
+  .scene.bill{justify-content:flex-start;padding:66px 5vw 100px}
+  .bill h2{font-size:30px}
+  .bill .cols{grid-template-columns:1fr;width:100%;gap:12px}
+  .bill .col{padding:14px 16px}
+  .bill .num b{font-size:44px}
+  .bill li{font-size:14px}
+  .bill .bar{grid-template-columns:70px 1fr;gap:8px}
+  .bill .out{font-size:16px}.bill .saved b{font-size:36px}
+  .scene.wall{justify-content:flex-start;padding:70px 5vw 100px}
+  .scene.impossible{flex-direction:column;justify-content:flex-end;padding:70px 0 96px}
+  .impossible video{position:fixed}
+  .impossible .shade{position:fixed;background:linear-gradient(180deg,rgba(22,29,51,0) 0%,rgba(22,29,51,.85) 45%,rgba(22,29,51,.97) 100%)!important}
+  .impossible .copy{margin:0 6vw;max-width:none}
+  .impossible h2{font-size:34px}.impossible p{font-size:16px}
+
+  /* finale, films, fusion */
+  .finale .stage{width:100vw}
+  .finale .fcap h2{font-size:30px}.finale .fcap p{font-size:14px}
+  .film .fcap2{left:6vw;right:6vw;bottom:auto;top:62px}
+  .film .fcap2 h2{font-size:30px}.film .fcap2 p{font-size:14px}
+  .film .replay{bottom:84px;padding:12px 22px;font-size:11px}
+  .fus-rain .fb{max-width:190px;font-size:11px;padding:6px 9px 7px;border-radius:10px}
+  .fus-rain .fb i{font-size:8px;margin-bottom:3px}
+
+  /* page list */
+  #toc{padding:16px 14px 20px}
+  #toc .th{gap:10px;margin-bottom:12px}
+  #toc .th b{font-size:18px}
+  #toc .th input{font-size:16px;min-width:0}
+  #toc .tg{grid-template-columns:1fr;gap:14px}
+}
+/* phone held sideways: the desktop layout, but pages may scroll and the controls get small */
+@media (max-height:500px) and (orientation:landscape){
+  header{height:44px;padding:0 18px}header img{height:14px}
+  .scene.prac,.scene.char,.scene.bill,.scene.wall,.scene.full,.scene.impossible{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  nav,#dethint{display:none!important}
+  .arrows{top:auto;bottom:10px;right:10px;transform:none;flex-direction:row}
+  .arrows button{width:40px;height:40px}
+  #sound{top:8px}
+}

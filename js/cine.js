@@ -102,7 +102,7 @@ function fusionRain(s){const v=$('video',s);if(!v)return;let lay=$('.fus-rain',s
     const b=document.createElement('div');b.className='fb '+(isC?'c':'g');b.innerHTML=`<i>${isC?'Claude':'Gemini'}</i>${txt}`;lay.appendChild(b);
     /* a fountain from the touching batons: thrown up and out to the sides, clear of the giant in the middle, then falling */
     const W=innerWidth,H=innerHeight,ox=W*.5,oy=H*.74,sd=isC?-1:1,dx=sd*W*(.16+Math.random()*.32),up=-(H*(.3+Math.random()*.32));
-    const dur=3+Math.random()*1.6,rot=sd*(4+Math.random()*12),sc=.62+Math.random()*.3;
+    const dur=3+Math.random()*1.6,rot=sd*(4+Math.random()*12),sc=(.62+Math.random()*.3)*(innerWidth<820?.85:1);
     gsap.set(b,{x:ox,y:oy,xPercent:-50,yPercent:-50,scale:.2,rotation:0,autoAlpha:0});
     gsap.timeline({onComplete:()=>b.remove()})
       .to(b,{autoAlpha:1,scale:sc,duration:.25,ease:'back.out(2)'},0)
@@ -116,7 +116,7 @@ function fusionRain(s){const v=$('video',s);if(!v)return;let lay=$('.fus-rain',s
   const loop=ts=>{raf2=requestAnimationFrame(loop);if(!s.classList.contains('on')){cancelAnimationFrame(raf2);return}
     const t=v.currentTime;if(t<lastT-.5){lay.innerHTML='';acc=0}lastT=t;
     const dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;if(v.paused&&!v.ended)return;
-    acc+=rate(v.ended?99:t)*dt*(v.ended?0:1);while(acc>=1){acc-=1;one(i++)}};
+    acc+=rate(v.ended?99:t)*dt*(v.ended?0:1)*(innerWidth<820?.4:1);while(acc>=1){acc-=1;one(i++)}};
   raf2=requestAnimationFrame(loop);
   const L=loops.get(s);if(L)L.push({kill(){cancelAnimationFrame(raf2);lay.innerHTML=''}})}
 function afterEnter(s){hint(s);ambFor(s);if(s.classList.contains('fusion'))fusionRain(s);
