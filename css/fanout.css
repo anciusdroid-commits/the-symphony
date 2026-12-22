@@ -1,0 +1,37 @@
+/* v3 · Two masters, every format */
+.tile.fanout{background:radial-gradient(ellipse at 30% 40%,#121a33 0%,#080c18 70%);cursor:pointer}
+.fanout .fo-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.fanout .fo-lines path{fill:none;stroke-width:1;opacity:.5}
+.fanout .fo-items{position:absolute;inset:0;z-index:2}
+.fanout .fo-i{position:absolute;background:#0d1426 center/cover no-repeat;border:1px solid #00DA74;box-shadow:0 0 14px rgba(0,0,0,.45)}
+.fanout .fo-m{position:absolute;border:2px solid #00DA74;box-shadow:0 0 60px rgba(0,218,116,.28);background:#000;z-index:4}
+.fanout .fo-m.m9{border-color:#9FE8FF;box-shadow:0 0 60px rgba(159,232,255,.22)}
+.fanout .fo-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fanout .fo-ml{position:absolute;left:0;top:100%;margin-top:8px;white-space:nowrap;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cfd5e6}
+.fanout .fo-ml b{color:#00DA74;margin-right:.6em}.fanout .m9 .fo-ml b{color:#9FE8FF}
+.fanout .fo-lane{position:absolute;border-top:3px solid var(--c);padding-top:8px;z-index:3;overflow:hidden}
+.fanout .fo-lane b{font-size:clamp(22px,2vw,38px);font-weight:900;color:var(--c);margin-right:.35em;line-height:1}
+.fanout .fo-lane .n{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.fanout .fo-lane .tc{display:block;font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(14px,1.15vw,20px);color:#fff;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fanout .fo-lane .tc i{font-style:normal;color:var(--c)}
+.fanout .fo-lane small{display:block;font-size:12px;letter-spacing:.06em;color:#8E97B3;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fanout .fo-cap{position:absolute;bottom:16px;z-index:5;pointer-events:none}
+.fanout .fo-cap small{display:block;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#00DA74;margin-bottom:6px}
+.fanout .fo-cap b{display:block;font-size:clamp(30px,3.1vw,58px);font-weight:900;line-height:1;text-transform:uppercase;color:#fff}
+.fanout .fo-cap b .g{color:#00DA74}
+.fanout .fo-count{position:absolute;right:22px;bottom:16px;text-align:right;z-index:5}
+.fanout .fo-count b{font-size:clamp(40px,4.4vw,82px);font-weight:900;color:#00DA74;line-height:.9;font-variant-numeric:tabular-nums}
+.fanout .fo-count small{display:block;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#cfd5e6}
+/* full-bleed: the animation is the page */
+.prac[data-special="fanout"] .ph,.prac[data-special="fanout"] .pipe{display:none}
+.prac[data-special="fanout"] .grid{position:absolute;inset:64px 2.5vw 46px;display:block}
+.prac[data-special="fanout"] .grid>.tile{position:absolute;inset:0;border-color:rgba(0,218,116,.18)}
+.fanout .fo-title{position:absolute;right:22px;top:18px;z-index:5;text-align:right;pointer-events:none}
+.fanout .fo-title small{display:block;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#00DA74}
+.fanout .fo-title b{display:block;font-size:clamp(18px,1.5vw,28px);font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+/* Gemini QC 22 Dec: plain-words cadence, bigger lane text */
+.fanout .fo-lane .say{display:block;font-size:clamp(15px,1.15vw,21px);font-weight:800;color:#fff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fanout .fo-lane .tc{font-size:clamp(13px,1vw,17px);color:#cfd5e6}
+.fanout .fo-lane small{font-size:clamp(13px,.9vw,16px);color:#cfd5e6}
+.fanout .fo-lane .n{font-size:clamp(13px,.9vw,16px)}
+.fanout .fo-ml{font-size:clamp(13px,.95vw,17px);color:#fff}
