@@ -38,7 +38,7 @@ function abcdRun(s){
   loop();
   const seek=e=>{const r=T.querySelector('.ab-track').getBoundingClientRect();const x=(e.clientX-r.left)/r.width;if(x<0||x>1)return;v.currentTime=x*(v.duration||30);v.play().catch(()=>{})};
   T.querySelector('.ab-tl').onclick=seek;
-  return {kill(){tl.kill();cancelAnimationFrame(raf);v.pause()}};
+  return {kill(){tl.progress(1,true).kill();cancelAnimationFrame(raf);v.pause()}};
 }
 function abcdHTML(){
   const X=t=>(t/30*100).toFixed(2)+'%';
