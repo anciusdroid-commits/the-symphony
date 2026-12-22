@@ -2,7 +2,7 @@
    Pages scroll vertically, swipe left/right turns the page (js/mobile.js). */
 @media (max-width:820px){
   html,body{height:100dvh}
-  header{height:52px;padding:0 16px}
+  header{height:52px;padding:0 16px;background:rgba(14,19,36,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   header img{height:15px}
   header .meta{font-size:10px;letter-spacing:.12em;max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #sound{top:auto;bottom:16px;left:16px;transform:none;font-size:10px;padding:10px 12px}
@@ -36,7 +36,8 @@
   .scene.full{flex-direction:column;justify-content:flex-start;padding:70px 0 90px}
   .full .img,.full video{position:fixed}
   .full .shade{position:fixed;background:linear-gradient(180deg,rgba(22,29,51,.55) 0%,rgba(22,29,51,.9) 55%,rgba(22,29,51,.96) 100%)!important}
-  .full .copy{margin:0 6vw;max-width:none;gap:14px}
+  .full .copy{margin:0 6vw;max-width:none;gap:14px;text-align:center;align-items:center}
+  .full .kick,.impossible .kick,.wall .kick,.film .kick{justify-content:center}
   .full h2{font-size:clamp(34px,10vw,54px)}
   .full p{font-size:16px!important;line-height:1.5}
   .full .tag{display:none}
@@ -81,7 +82,11 @@
   /* one-tile pages (specials): the tile grows with its content */
   .prac .grid.g1>.tile{aspect-ratio:auto;min-height:62vh}
   .six{grid-template-columns:1fr!important;grid-template-rows:none!important;height:auto!important;gap:18px}
-  .six h4{font-size:16px}.six p{font-size:14px}.six .nb{font-size:32px}.six .md pre{font-size:10px}
+  .six .st{grid-template-columns:1fr!important;grid-template-rows:auto!important;text-align:center;justify-items:center;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .six .md{grid-column:auto!important;aspect-ratio:16/9!important;width:100%;order:4}
+  .six .nb{grid-row:auto!important;font-size:34px!important;align-self:center}
+  .six h4{grid-column:auto!important;font-size:17px}.six p{grid-column:auto!important;font-size:14.5px!important;max-width:34em}
+  .six .md pre{font-size:10.5px!important;text-align:left}
   .tile.syn{min-height:128vw!important}
   .syn .orb{width:24vw;top:84%}.syn .orb b{font-size:16px}.syn .orb small{font-size:8px;letter-spacing:.1em}
   .syn .prob{width:92%;top:3%;font-size:17px}
@@ -115,23 +120,26 @@
   /* bill, wall, impossible */
   .scene.bill{justify-content:flex-start;padding:66px 5vw 100px}
   .bill h2{font-size:30px}
+  .bill .lbl,.bill .num{text-align:center;justify-content:center}
   .bill .cols{grid-template-columns:1fr;width:100%;gap:12px}
   .bill .col{padding:14px 16px}
   .bill .num b{font-size:44px}
   .bill li{font-size:14px}
   .bill .bar{grid-template-columns:70px 1fr;gap:8px}
   .bill .out{font-size:16px}.bill .saved b{font-size:36px}
-  .scene.wall{justify-content:flex-start;padding:70px 5vw 100px}
+  .scene.wall{justify-content:flex-start;padding:70px 5vw 100px;text-align:center;align-items:center}
+  .wall .chips{justify-content:center}
   .scene.impossible{flex-direction:column;justify-content:flex-end;padding:70px 0 96px}
   .impossible video{position:fixed}
   .impossible .shade{position:fixed;background:linear-gradient(180deg,rgba(22,29,51,0) 0%,rgba(22,29,51,.85) 45%,rgba(22,29,51,.97) 100%)!important}
-  .impossible .copy{margin:0 6vw;max-width:none}
+  .impossible .copy{margin:0 6vw;max-width:none;text-align:center;align-items:center}
+  .impossible .need{align-self:stretch;text-align:left}
   .impossible h2{font-size:34px}.impossible p{font-size:16px}
 
   /* finale, films, fusion */
   .finale .stage{width:100vw}
   .finale .fcap h2{font-size:30px}.finale .fcap p{font-size:14px}
-  .film .fcap2{left:6vw;right:6vw;bottom:auto;top:62px}
+  .film .fcap2{left:6vw;right:6vw;bottom:auto;top:62px;text-align:center}
   .film .fcap2 h2{font-size:30px}.film .fcap2 p{font-size:14px}
   .film .replay{bottom:84px;padding:12px 22px;font-size:11px}
   .fus-rain .fb{max-width:190px;font-size:11px;padding:6px 9px 7px;border-radius:10px}
@@ -152,4 +160,10 @@
   .arrows{top:auto;bottom:10px;right:10px;transform:none;flex-direction:row}
   .arrows button{width:40px;height:40px}
   #sound{top:8px}
+}
+@media (max-width:820px){
+  .kick{font-size:11px!important;letter-spacing:.22em!important;text-align:center;line-height:1.5}
+  .prac .kick:before,.impossible .kick:before,.bill .kick:before,.full .kick:before,.wall .kick:before{display:none}
+  .tag,.impossible .tag{display:none!important}
+  .impossible .need{padding:0 2px}
 }
