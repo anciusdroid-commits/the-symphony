@@ -32,6 +32,13 @@ const hookArgs=(args,fromIdx,toIdx)=>{const t=args[0],from=args[fromIdx],to=args
 ['from','fromTo'].forEach(m=>{const o=gsap[m].bind(gsap);gsap[m]=function(){hookArgs(arguments,1,m==='fromTo'?2:1);return o.apply(gsap,arguments)}});
 const TL=gsap.core.Timeline.prototype;['from','fromTo'].forEach(m=>{const o=TL[m];TL[m]=function(){hookArgs(arguments,1,m==='fromTo'?2:1);return o.apply(this,arguments)}});
 
+/* ---------- nothing plays on after its page: every sound still going when the page turns fades out ---------- */
+const HEARD=new Set(),nativePlay=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){if(this.tagName==='AUDIO'){HEARD.add(this);if(this._hush){this._hush.kill();this._hush=null;if(this.volume===this._last)this.volume=this._v0}}return nativePlay.apply(this,arguments)};
+function hushAll(d=.6){HEARD.forEach(a=>{if(a.paused||a._hush)return;a._v0=a.volume;a._last=-1;
+  a._hush=gsap.to(a,{volume:0,duration:d,ease:'sine.out',onUpdate(){a._last=a.volume},onComplete(){a._hush=null;a.pause();a.volume=a._v0}})})}
+document.getElementById('sound').addEventListener('click',()=>{if(!soundOn)hushAll(.2)});
+
 /* ---------- overlays ---------- */
 const mk=(tag,id,cls)=>{const e=document.createElement(tag);if(id)e.id=id;if(cls)e.className=cls;body.appendChild(e);return e};
 const amb=document.createElement('canvas');amb.id='amb';amb.width=64;amb.height=36;body.insertBefore(amb,body.firstChild);const ambv=document.createElement('div');ambv.id='ambv';amb.after(ambv);const ax=amb.getContext('2d');
@@ -48,7 +55,7 @@ const say=t=>{ctoast.textContent=t;gsap.killTweensOf(ctoast);gsap.timeline().to(
 /* ---------- acts ---------- */
 const ACTS=['Overture','The delivery','Production','The edit','The result'];
 const firstOf=ch=>{const x=sInfo.find(x=>x.ch===ch);return x?x.i:1e9};
-const START=[0,2,scenes.findIndex(s=>s.dataset.title==='The orchestra'),firstOf('Premiere'),scenes.findIndex(s=>s.dataset.kind==='bill')];
+const START=[0,scenes.findIndex(s=>s.dataset.id==='stage'),scenes.findIndex(s=>s.classList.contains('dsw'))+1,firstOf('Premiere'),scenes.findIndex(s=>s.dataset.kind==='bill')];
 const actOf=i=>{let a=0;START.forEach((s,k)=>{if(i>=s)a=k});return a};
 const acts=mk('div','acts');acts.innerHTML=ACTS.map(()=>'<i><b></b></i>').join('');
 function paintActs(i){const a=actOf(i);[...acts.children].forEach((el,k)=>{const end=(START[k+1]??scenes.length),len=end-START[k];el.firstChild.style.transform=`scaleX(${k<a?1:k>a?0:((i-START[k]+1)/len)})`})}
@@ -71,10 +78,12 @@ const nativeEnter=enter;
 function swapTo(prev,next){
   if(prev){prev.classList.remove('on','det-open');gsap.set(prev,{opacity:0,scale:1});killLoops(prev);prev.querySelectorAll('video').forEach(v=>v.pause());
     if(prev.dataset.kind==='finale'){gsap.to(music,{volume:0,duration:1,onComplete:()=>music.pause()});finaleReset(prev)}
-    if(prev.classList.contains('ci'))introLeave()}
-  next.classList.add('on');nativeEnter(next);afterEnter(next)}
+    if(prev.classList.contains('ci'))introLeave();hushAll()}
+  next.classList.add('on');nativeEnter(next);afterEnter(next);gsap.delayedCall(1,()=>$$('.scene:not(.on) video').forEach(v=>{if(!v.paused)v.pause()}))}
 go=function(n){
   if(cur===0&&(n<0||n===0)){lowerCurtain();return}
+  /* wheel, arrows on the page: same steps as the → key */
+  if(cur===0&&n===1&&!quietNext){if(introState==='idle')startIntro();else if(introState==='ready')enterHall();return}
   if(busy||n<0||n>=scenes.length||n===cur)return;
   const prev=scenes[cur],next=scenes[n],dir=n>cur?1:-1;
   const actChange=prev&&actOf(n)!==actOf(cur);
@@ -128,10 +137,10 @@ function afterEnter(s){hint(s);ambFor(s);if(s.classList.contains('fusion'))fusio
 /* ---------- intro: the curtain rises on the orchestra tuning up, the title lands on its first chord ---------- */
 const ci=$('.ci'),cv=$('.ci-v'),cbg=$('.ci-bg'),arm=$('.ci-arm'),cfl=$('.ci-flash');
 const [cLogo,cKick,cH1,cP,cGo]=$$('.ci-txt>*'),[condL,condR]=$$('.ci-cond');
-const wag=new Audio('audio/site/opening_B_v01.mp3?v=1');wag.preload='metadata';
+const wag=new Audio('audio/site/opening_B_v01.mp3?v=1');wag.preload='auto';
 /* Suno B, 126 BPM: builds under the curtain, drops on the title, stops when the talk moves on */
-const T0=7.701,CUE={logo:9.603,kick:11.505,title:15.307,go:19.109,fadeFrom:59,fadeTo:59.3};/* cues sit on the downbeats of the track, the title on the drop */
-let quietNext=false;let introState='idle',raf=0,fired={};
+const T0=9.603,CUE={logo:11.505,kick:13.406,title:15.307,go:19.109,fadeFrom:59,fadeTo:59.3};/* cues sit on the downbeats of the track, the title on the drop */
+let quietNext=false;let introState='idle',raf=0,fired={},tStart=0;
 function introEnter(){introReset()}
 /* every time the talk comes back to page 1, the curtain is down again and waits for → */
 function introReset(){cancelAnimationFrame(raf);introState='idle';fired={};
@@ -157,11 +166,13 @@ function startIntro(){if(introState!=='idle')return;introState='playing';AC.resu
     .to($('.cur-fab',arm),{scaleY:.93,transformOrigin:'50% 0%',duration:2.8,ease:'power1.in'},0)
     .to(cur,{yPercent:-106,duration:2.9,ease:'power2.inOut'},.15)
     .to(val,{yPercent:-120,duration:1.1,ease:'power2.in'},2.4);
-  wag.currentTime=T0;wag.volume=0;wag.play().catch(()=>{});gsap.to(wag,{volume:.85,duration:1.2});
-  cv.currentTime=0;cv.play().catch(()=>{});
+  tStart=performance.now();wag.currentTime=T0;wag.volume=0;wag.play().catch(()=>{});gsap.to(wag,{volume:.85,duration:1.2});
+  /* the push-in ends exactly on the drop, then the camera drifts back and forth: never a frozen frame */
+  cv.currentTime=0;cv.loop=true;gsap.delayedCall(15.307-T0-4.5,()=>{if(introState!=='idle'&&ci.classList.contains('on'))cv.play().catch(()=>{})});
   gsap.fromTo(cbg,{opacity:0,scale:1.08},{opacity:1,duration:2.2,ease:'power2.out'});gsap.to(cbg,{scale:1.22,duration:40,ease:'none'});
   tick()}
-function tick(){raf=requestAnimationFrame(tick);const t=wag.currentTime;
+/* if the sound is late or blocked, the titles still come on time */
+function tick(){raf=requestAnimationFrame(tick);const t=Math.max(wag.currentTime,T0+(performance.now()-tStart)/1000-.7);
   const on=(k,f)=>{if(!fired[k]&&t>=CUE[k]){fired[k]=1;f()}};
   on('logo',()=>gsap.fromTo(cLogo,{opacity:0,y:-12},{opacity:1,y:0,duration:1.2,ease:'power2.out'}));
   on('kick',()=>{gsap.fromTo(cKick,{opacity:0,letterSpacing:'1.2em'},{opacity:1,letterSpacing:'.5em',duration:1.6,ease:'power3.out'});
@@ -172,7 +183,7 @@ function tick(){raf=requestAnimationFrame(tick);const t=wag.currentTime;
   on('go',()=>{gsap.fromTo(cGo,{opacity:0,y:16},{opacity:1,y:0,duration:.8});introState='ready';body.classList.remove('cine-intro')});
   on('fadeFrom',()=>gsap.to(wag,{volume:0,duration:CUE.fadeTo-CUE.fadeFrom,ease:'sine.in',onComplete:()=>wag.pause()}));
   if(t>CUE.fadeTo+1)cancelAnimationFrame(raf)}
-function showAll(quiet){Object.keys(CUE).forEach(k=>fired[k]=1);gsap.set(arm,{display:'none'});gsap.set(cbg,{opacity:1});
+function showAll(quiet){if(cv.paused)cv.play().catch(()=>{});Object.keys(CUE).forEach(k=>fired[k]=1);gsap.set(arm,{display:'none'});gsap.set(cbg,{opacity:1});
   gsap.to([cLogo,cKick,cH1,cP,cGo],{opacity:1,y:0,scale:1,duration:quiet?.6:.4,stagger:.06});gsap.to([condL,condR],{opacity:1,x:0,duration:.8});
   introState='ready';body.classList.remove('cine-intro')}
 function enterHall(){if(busy)return;busy=true;sfx('push');gsap.to(wag,{volume:0,duration:1.4,onComplete:()=>wag.pause()});cancelAnimationFrame(raf);

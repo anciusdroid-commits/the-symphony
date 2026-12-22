@@ -12,9 +12,9 @@ const CHARS=[
  {id:'bass',kick:'Double bass',name:'Blender',sub:'the foundation',views:'blender',
   simple:'The deep note under everything: he builds the space, the camera and the movement before a single frame is generated.',
   skills:['<b>Blender MCP</b> — Claude works inside the 3D scene','<b>94 Blender skills</b> routed by blender-director: modelling, environments, materials, lighting, QA','<b>MPFB2 humans</b> with rigs and IK — conducting arms on the beat','<b>Motion reference</b> — whole scenes rebuilt in 3D with the real camera moves','<b>Clay blockout → HappyWan</b> video-to-video: the camera is locked 1:1','<b>This hall</b> — 87 musicians, 192 guests, built here']},
- {id:'violin',kick:'Violins',name:'Video generation',sub:'HappyWan · Seedance · Kling · Higgsfield',views:'violin',
+ {id:'violin',kick:'Violins',name:'Video generation',sub:'HappyWan · Seedance · Kling · Higgsfield · Topaz',views:'violin',
   simple:'The melody: the moving pictures. Many players, one voice.',
-  skills:['<b>HappyWan</b> — default, best value per second','<b>Seedance 2.5</b> — when HappyWan cannot do it','<b>Kling 4.0</b> at 720p, upscaled after','<b>Higgsfield</b> — the platform that holds it all','<b>Native audio on</b> — nothing is generated mute','<b>Skills</b> — happywan-pe-en, seedance-clean, kling-prompt, video, blocking-first-ai-video','<b>QC on every take</b> — duplicated frames measured, never hidden']},
+  skills:['<b>HappyWan</b> — default, best value per second','<b>Seedance 2.5</b> — when HappyWan cannot do it','<b>Kling 4.0</b> at 720p','<b>Topaz</b> — the approved take, from 720p to 4K','<b>Higgsfield</b> — the platform that holds it all','<b>Native audio on</b> — nothing is generated mute','<b>Skills</b> — happywan-pe-en, seedance-clean, kling-prompt, video, blocking-first-ai-video','<b>QC on every take</b> — duplicated frames measured, never hidden']},
  {id:'harp',kick:'Harp',name:'Nano Banana 3 + Photoshop',sub:'stills · faces · retouch',views:'harp',
   simple:'Precise notes: the stills that lock every face, every costume and every first frame.',
   skills:['<b>Character sheets</b> on grey — front, three-quarter, profile, close-up','<b>Keyframes</b>, cutouts, masks, vector shapes','<b>Skills</b> — nb3-higgsfield-prompt, banana-pro-director, image','<b>Photoshop MCP</b> — retouch, generative fill, upscale','<b>Logos are never generated</b> — always the official file']},
@@ -182,7 +182,8 @@ no logos, no readable text, no children
 <span class="hl">No background music, only ambient and action sound.</span>`},
    I(DD+'sb/1.3a_0010_bonus_drops.jpg','<b>@Image3</b> · start frame'),I(DD+'kling/cast_sheet.jpg','<b>@Image1</b> · cast sheet',true),V(DD+'vid/motionref.mp4','<b>@Video1</b> · Blender camera path')]},
   {title:'One prompt, built block by block',cap:'The shop shot. Each block added to the prompt — and the take that shows what went wrong without the next one. Click to add the next block.',g:'g1',special:'pbuild',sound:true},
-  {title:'The generations',cap:'Every shot, from its first take to the one that aired. Each flip is a take we threw away — and the hallucination that killed it.',g:'sb',special:'gevo'}],
+  {title:'The generations',cap:'Every shot, from its first take to the one that aired. Each flip is a take we threw away — and the hallucination that killed it.',g:'sb',special:'gevo'},
+   {title:'From 720p to 4K',cap:'Every try is 720p. The one we approve goes through Topaz and comes out in 4K.',g:'g1',special:'upscale'}],
  cello:[{title:'From v1 to v82',cap:'The same 12 moments of the spot, version after version — from the first draft to the master that aired. Every change is a fix.',g:'sb',special:'vevo'},{title:'From animatic to v77',cap:'The same 30 seconds, rebuilt again and again: animatic with temp voice → first drafts → the version that went on air.',g:'g4',items:[V(DD+'vid/animatic.mp4','<b>Animatic</b> · temp VO'),V(DD+'vid/draft_v10.mp4','<b>Draft v10</b>'),V(DD+'vid/draft_v22.mp4','<b>Draft v22</b>'),V(DD+'vid/v65.mp4','<b>v65</b> · digital')]}],
  brass:[{title:'Casting the music',cap:'Three tracks tried against the picture before one won. Press play.',g:'g3',items:[A(DD+'aud/music_v1_amapiano.mp3','v1 · afro-amapiano'),A(DD+'aud/music_v2_logdrum.mp3','v2 · Detty party, log drum'),A(DD+'aud/music_final.mp3','final · Nothing Faster')]}],
  soloist:[{title:'A guide voice, then a real one',cap:'ElevenLabs voices came first — a guide track to time the cut and to brief the actor. The final voice-over is a real voice actor. Press play.',g:'g3',items:[A(DD+'aud/vo_temp.mp3','ElevenLabs guide · temp'),A(DD+'aud/vo_v2_oladeep.mp3','ElevenLabs guide · v2 Ola, deep'),A(DD+'aud/vo_v2_commentator.mp3','ElevenLabs guide · v2 NG commentator'),A(DD+'aud/vo_v3_oladeep.mp3','ElevenLabs guide · v3 Ola, deep'),A(DD+'aud/vo_v3_commentator.mp3','ElevenLabs guide · v3 NG commentator'),A(DD+'aud/final_mix_actor.mp3','<b>Final · real voice actor</b> · v82 mix')]}],
@@ -201,7 +202,7 @@ the middle of the swipe.`}],sound:true}],
      {title:'The result',cap:'Road to ₦100M — v82, the 30″ that went on air on December 1st. Real voice actor, final mix.',g:'g1',items:[V(DD+'vid/v82_final.mp4','<b>Detty December</b> · v82 · TV 30″ · final',true)],sound:true}],
  stage:[
   {title:'Three masters, every cut',cap:'Every cutdown is a cut from the 30″ master — no new footage. Each length gets its own mix from the VO, music and SFX stems.',g:'g1',special:'cuts'},
-  {title:'Two masters, every format',cap:'Everything is cut from two 4K masters, 16:9 and 9:16. One Media Encoder queue turns them into every resolution and every frame rate the channels ask for. Real numbers, read from the delivery folder. Click to replay.',g:'g1',special:'fanout'},
+  {title:'Two masters, every format',cap:'Every shot is generated at 720p and Topaz takes it to 4K. From there come two 4K masters, 16:9 and 9:16. One Media Encoder queue turns them into every resolution and every frame rate the channels ask for. Real numbers, read from the delivery folder. Click to replay.',g:'g1',special:'fanout'},
   {title:'Every screen',cap:'108 unique files, each one shown at its real proportions — from the 4K TV master to a 240×240 screen in a mall. Hover any of them.',g:'g1',special:'formats',big:['108','unique files']},
   {title:'Squeezebacks, animated',cap:'For DStv · SuperSport the spot plays inside the broadcast: an animated frame around the match, with and without the window — 13 files, every one moving.',g:'mv',items:[V(DD+'fmt/move_squeeze.mp4','<b>Squeezeback</b> · with the match in the window',true),V(DD+'fmt/move_vertical.mp4','<b>Social</b> · 9:16',true),V(DD+'fmt/move_led.mp4','<b>LED</b> · wide screen',true)]},
   {title:'The clock',cap:'From the approved 4K master to every file delivered — in one week. What an agency schedules in weeks.',g:'g1',special:'clock'},
@@ -276,6 +277,7 @@ const VEVO={ids:['v01','v07','v09','v12','v19','v26','v32','v39','v65','v75','v7
 function special(kind){
   if(kind==='abcd'&&typeof abcdHTML==='function')return abcdHTML();
   if(kind==='fanout')return '<div class="tile fanout"></div>';
+  if(kind==='upscale')return '<div class="tile upscale"></div>';
   if(kind==='onecomp')return `<div class="tile onecomp"><div class="oc m"><video src="${DD}vid/v82_final.mp4" muted loop playsinline></video><div class="lab"><b>Master comp</b> · TVC 16:9 · 3840×2160 · 175 layers</div></div>
    <div class="oc v"><video src="${DD}fmt/move_vertical.mp4" muted loop playsinline></video><div class="lab"><b>Social</b> · 9:16</div></div>
    <div class="ocs"><div class="oc s"><video src="${DD}fmt/move_squeeze.mp4" muted loop playsinline></video><div class="lab"><b>Squeezeback</b> · animated, live match inside</div></div>
@@ -393,11 +395,11 @@ addEventListener('resize',()=>{const s=scenes[cur];s&&fitRight(s)});
 /* sound */
 let soundOn=false;/* 23 Dec: Wagner plays only inside the finale film. The site has its own sound (audio/site) */const music=new Audio('audio/site/opening_B_v01.mp3?v=1');music.preload='none';
 const sb=document.getElementById('sound');sb.onclick=()=>{soundOn=!soundOn;sb.classList.toggle('on',soundOn);sb.textContent=soundOn?'Sound on':'Sound off';const s=scenes[cur];if(s){s.querySelectorAll('video').forEach(v=>v.muted=!(soundOn&&s.dataset.sound));if(!soundOn)music.pause()}};
-/* 23 Dec · the talk opens on the delivery: Media Encoder and all his pages, then the director switch, then the brief and the orchestra */
-(()=>{const all=[...document.querySelectorAll('.scene')],brief=all.find(s=>s.dataset.title==='The orchestra'),st=all.find(s=>s.dataset.id==='stage'),out=[];
+/* 23 Dec · the talk opens on the delivery: Media Encoder and all his pages, then the director switch. Later that night: the brief goes first, right before them */
+(()=>{const all=[...document.querySelectorAll('.scene')],brief=all.find(s=>s.dataset.title==='The orchestra');let ref=brief;const st=all.find(s=>s.dataset.id==='stage'),out=[];
   for(let e=st;e&&(e===st||e.dataset.kind==='prac');e=e.nextElementSibling)out.push(e);
   const sw=document.querySelector('.scene.dsw');if(sw)out.push(sw);
-  out.forEach(e=>{e.dataset.block='delivery';brief.before(e);if(e.dataset.kind==='prac'){const k=e.querySelector('.kick');if(k)k.textContent='Detty December · the delivery';e.dataset.title='Media Encoder · Detty December'}});
+  out.forEach(e=>{e.dataset.block='delivery';ref.after(e);ref=e;if(e.dataset.kind==='prac'){const k=e.querySelector('.kick');if(k)k.textContent='Detty December · the delivery';e.dataset.title='Media Encoder · Detty December'}});
   const ch=[...document.querySelectorAll('.scene.char')];ch.forEach((s,i)=>s.querySelector('.idx').textContent=String(i+1).padStart(2,'0')+' / '+String(ch.length).padStart(2,'0'))})();
 /* deck */
 const scenes=[...document.querySelectorAll('.scene')];let cur=-1,busy=false;
@@ -502,6 +504,7 @@ function enter(s){{const i=scenes.indexOf(s);wakeVids(s);wakeVids(scenes[i+1]);w
     if(s.dataset.special==='pbuild')pBuild(s,L);
     if(s.dataset.special==='onecomp'){const vs=[...s.querySelectorAll('.onecomp video')];vs.forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});tl.from(s.querySelectorAll('.onecomp .oc'),{opacity:0,scale:.92,duration:.6,stagger:.15,ease:'power3.out'},.7).from(s.querySelectorAll('.ocbar span'),{opacity:0,y:12,stagger:.15,duration:.4},1.4);L.push({kill:()=>vs.forEach(v=>v.pause())})}
     if(s.dataset.special==='fanout'&&typeof fanOut==='function')L.push(fanOut(s));
+    if(s.dataset.special==='upscale'&&typeof upScale==='function')L.push(upScale(s));
     if(s.dataset.special==='abcd'&&typeof abcdRun==='function')L.push(abcdRun(s));
     if(s.dataset.special==='gevo'||s.dataset.special==='vevo')L.push(evoRun(s,s.dataset.special));
     if(s.dataset.special==='six'){tl.from(s.querySelectorAll('.six .st'),{opacity:0,y:30,duration:.55,stagger:.22,ease:'power3.out'},.8);s.querySelectorAll('.six video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})})}
