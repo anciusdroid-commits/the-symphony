@@ -1,7 +1,7 @@
 /* The Symphony — v2 · LogiFuture */
 const CHARS=[
  {id:'claude',kick:'Conductor',name:'Claude',sub:'the conductor',views:'claude',
-  simple:'He reads the whole brief, writes the plan and tells every musician exactly what to play — and when.',
+  simple:'He takes Alex’s direction and the whole brief, writes the plan and tells every musician what to play — and when.',
   skills:['<b>Reads the full brief</b> — overview, goals, formats, references','<b>Preflight</b> — spec freeze → QA gate → version log','<b>Writes every prompt</b> with camera, lens, focal length, shutter, ISO','<b>30+ connections</b> to the tools: Higgsfield, Blender, Adobe, Suno, ElevenLabs, Kling, Jira, Slack, Drive','<b>Director skills</b> — ai-film-director, cinematic-director, cinema-worldbuilder','<b>Approval package</b> before any credit is spent','<b>One version at a time</b> — fewer takes, fewer credits','<b>Reports</b> every change with what, where and timecode'],
   chips:{skills:['preflight','task-observer','ai-film-director','cinematic-director','cinema-worldbuilder','happywan-pe-en','happywan-clay-render','seedance-clean','kling-prompt','nb3-higgsfield-prompt','gpt-image-2-6','banana-pro-director','blender-director · 94','blocking-first-ai-video','video-qa','audio-ears','editor-eyes','earshot-sfx','video-analyzer','deep-research','docs · pptx · xlsx · pdf'],
    plugins:['claude-video-vision','VideoDB','video-shotcraft','video-cleanup','Adobe for creativity','Canva','brand-voice','design','marketing','product-management','productivity','enterprise-search','pdf-viewer','Slack','Zapier'],
@@ -35,7 +35,7 @@ const CHARS=[
   skills:['<b>After Effects MCP + ae-motion</b> — comps, layers, keyframes, expressions','<b>Plugins are his decks</b>','<b>Templates prerendered</b> — only what changes stays live','<b>Brand rules</b> — official logos, company fonts, legal lines','<b>New comps every time</b> — delivered versions are never touched']},
  {id:'stage',kick:'Stage manager',name:'Media Encoder',sub:'delivery',views:'stagemanager',
   simple:'He makes sure the show reaches every stage — every screen, every size.',
-  skills:['<b>Media Encoder MCP</b> — queue, presets, encode','<b>98 formats</b> — 9:16, 1:1, 4:5, 16:9, DOOH, TV','<b>Verifies every output</b> before it ships','<b>Show in Finder</b> — the file is where you expect it']}
+  skills:['<b>Media Encoder MCP</b> — queue, presets, encode','<b>108 files</b> — 9:16, 1:1, 4:5, 16:9, DOOH, TV','<b>Verifies every output</b> before it ships','<b>Show in Finder</b> — the file is where you expect it']}
 ];
 const SKILLS=['ai-film-director','cinematic-director','cinema-worldbuilder','happywan-pe-en','happywan-clay-render','seedance-clean','kling-prompt','kling-product-video','video','image','nb3-higgsfield-prompt','banana-pro-director','blender-director','blocking-first-ai-video','video-qa','preflight','audio-ears','editor-eyes','earshot-sfx','video-analyzer','watch','claude-video-vision','cochl-sense','pptx-rapid','canvas-design','frontend-design','docs','xlsx','pdf','task-observer','deep-research','brand-guidelines','theme-factory','web-artifacts-builder','skill-creator','mcp-builder','algorithmic-art','slack-gif-creator','internal-comms','lemo-opuscar','jarvis-voce-romana','video-making','computer-use','chrome-browser','marketing · campaign-plan','marketing · content-creation','marketing · brand-review','design · critique','design · ux-copy','product · brainstorm','videodb · clip','videodb · subtitles','video-shotcraft','video-cleanup','+ 94 Blender skills','Higgsfield MCP','Blender MCP','After Effects MCP','ae-motion','Premiere Pro MCP','Photoshop MCP','Illustrator MCP','Media Encoder MCP','Lightroom','Suno MCP','ElevenLabs MCP','Kling MCP','earshot','Gemini','Slack','Jira','Google Drive'];
 const HOT=new Set(['preflight','video-qa','happywan-pe-en','blender-director','audio-ears','Higgsfield MCP','Blender MCP','After Effects MCP','Gemini','+ 94 Blender skills']);
@@ -384,15 +384,21 @@ const SFXC={};function sfx(n){return SFXC[n]||(SFXC[n]=Object.assign(new Audio('
 const ORATE=1.25;
 function orbitRun(s,L){const vs=s.querySelectorAll('.fig.orbit video');if(vs.length<2)return;let cur=vs[0],nxt=vs[1];const snd=sfx(s.dataset.view);
   gsap.set(cur,{opacity:1});gsap.set(nxt,{opacity:0});
-  const start=v=>{v.defaultPlaybackRate=ORATE;v.playbackRate=ORATE;v.currentTime=0;v.play().catch(()=>{});if(soundOn){snd.currentTime=0;snd.play().catch(()=>{})}};
+  let first=true;/* the turn is heard once, then the page is silent for the speaker */const start=v=>{v.defaultPlaybackRate=ORATE;v.playbackRate=ORATE;v.currentTime=0;v.play().catch(()=>{});if(soundOn&&first){first=false;snd.currentTime=0;snd.play().catch(()=>{})}};
   start(cur);let raf;const tick=()=>{if(cur.duration&&cur.currentTime>cur.duration-0.5){start(nxt);gsap.to(nxt,{opacity:1,duration:.45,ease:'none'});gsap.to(cur,{opacity:0,duration:.45,ease:'none'});[cur,nxt]=[nxt,cur]}raf=requestAnimationFrame(tick)};
   raf=requestAnimationFrame(tick);L.push({kill:()=>{cancelAnimationFrame(raf);vs.forEach(v=>v.pause());snd.pause()}})}
 /* fit the right column to small screens */
 function fitRight(s){const R=s.querySelector('.right');if(!R)return;R.style.zoom=1;const avail=innerHeight-150;let h=0;[...R.children].forEach(c=>h+=c.offsetHeight+18);if(h>avail)R.style.zoom=Math.max(.8,avail/h)}
 addEventListener('resize',()=>{const s=scenes[cur];s&&fitRight(s)});
 /* sound */
-let soundOn=false;const music=new Audio('audio/valkyries_ulm_phil.mp3');music.preload='none';
-const sb=document.getElementById('sound');sb.onclick=()=>{soundOn=!soundOn;sb.classList.toggle('on',soundOn);sb.textContent=soundOn?'Sound on':'Sound off';const s=scenes[cur];if(s){s.querySelectorAll('video').forEach(v=>v.muted=!(soundOn&&s.dataset.sound));if(s.dataset.kind==='finale'){if(soundOn){music.currentTime=232;music.play()}else music.pause()}}};
+let soundOn=false;/* 23 Dec: Wagner plays only inside the finale film. The site has its own sound (audio/site) */const music=new Audio('audio/site/opening_B_v01.mp3?v=1');music.preload='none';
+const sb=document.getElementById('sound');sb.onclick=()=>{soundOn=!soundOn;sb.classList.toggle('on',soundOn);sb.textContent=soundOn?'Sound on':'Sound off';const s=scenes[cur];if(s){s.querySelectorAll('video').forEach(v=>v.muted=!(soundOn&&s.dataset.sound));if(!soundOn)music.pause()}};
+/* 23 Dec · the talk opens on the delivery: Media Encoder and all his pages, then the director switch, then the brief and the orchestra */
+(()=>{const all=[...document.querySelectorAll('.scene')],brief=all.find(s=>s.dataset.title==='The orchestra'),st=all.find(s=>s.dataset.id==='stage'),out=[];
+  for(let e=st;e&&(e===st||e.dataset.kind==='prac');e=e.nextElementSibling)out.push(e);
+  const sw=document.querySelector('.scene.dsw');if(sw)out.push(sw);
+  out.forEach(e=>{e.dataset.block='delivery';brief.before(e);if(e.dataset.kind==='prac'){const k=e.querySelector('.kick');if(k)k.textContent='Detty December · the delivery';e.dataset.title='Media Encoder · Detty December'}});
+  const ch=[...document.querySelectorAll('.scene.char')];ch.forEach((s,i)=>s.querySelector('.idx').textContent=String(i+1).padStart(2,'0')+' / '+String(ch.length).padStart(2,'0'))})();
 /* deck */
 const scenes=[...document.querySelectorAll('.scene')];let cur=-1,busy=false;
 const nav=document.querySelector('nav');scenes.forEach((s,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);nav.appendChild(d)});
@@ -515,7 +521,6 @@ function enter(s){{const i=scenes.indexOf(s);wakeVids(s);wakeVids(scenes[i+1]);w
     tl.from(s.querySelector('.stage'),{scale:1.15,duration:2.5,ease:'power2.out'}).from(s.querySelector('.fcap').children,{opacity:0,y:30,stagger:.2,duration:.8},.6);
     const playK=()=>{vids.forEach((v,i)=>{gsap.to(v,{opacity:i===k?1:0,duration:.6});if(i===k){v.currentTime=0;v.muted=true;v.play().catch(()=>{})}else v.pause()});stepEl.textContent=steps[k];gsap.fromTo(stepEl,{opacity:0,y:10},{opacity:1,y:0,duration:.5})};
     playK();const iv=setInterval(()=>{k=Math.min(k+1,vids.length-1);playK();if(k===vids.length-1)clearInterval(iv)},5200);L.push({kill:()=>clearInterval(iv)});
-    if(soundOn){music.currentTime=232;music.volume=0;music.play().catch(()=>{});gsap.to(music,{volume:.9,duration:2})}
   }else if(s.dataset.kind==='bill'){
     tl.from(s.querySelector('.kick'),{opacity:0,y:-10,duration:.5},.1).from(s.querySelector('h2'),{opacity:0,y:30,duration:.7,ease:'power3.out'},.2)
       .from(s.querySelectorAll('.col'),{opacity:0,y:40,duration:.8,stagger:.25,ease:'power3.out'},.5)

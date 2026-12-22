@@ -46,9 +46,9 @@ const toast=mk('div','acttoast'),ctoast=mk('div','ctoast'),dethint=mk('div','det
 const say=t=>{ctoast.textContent=t;gsap.killTweensOf(ctoast);gsap.timeline().to(ctoast,{opacity:1,duration:.2}).to(ctoast,{opacity:0,duration:.5},1.4)};
 
 /* ---------- acts ---------- */
-const ACTS=['Overture','Production','The edit','The result'];
+const ACTS=['Overture','The delivery','Production','The edit','The result'];
 const firstOf=ch=>{const x=sInfo.find(x=>x.ch===ch);return x?x.i:1e9};
-const START=[0,firstOf('Claude'),firstOf('Premiere'),firstOf('Media Encoder')];
+const START=[0,2,scenes.findIndex(s=>s.dataset.title==='The orchestra'),firstOf('Premiere'),scenes.findIndex(s=>s.dataset.kind==='bill')];
 const actOf=i=>{let a=0;START.forEach((s,k)=>{if(i>=s)a=k});return a};
 const acts=mk('div','acts');acts.innerHTML=ACTS.map(()=>'<i><b></b></i>').join('');
 function paintActs(i){const a=actOf(i);[...acts.children].forEach((el,k)=>{const end=(START[k+1]??scenes.length),len=end-START[k];el.firstChild.style.transform=`scaleX(${k<a?1:k>a?0:((i-START[k]+1)/len)})`})}
@@ -56,7 +56,7 @@ const ROMAN=['I','II','III','IV','V'];
 function actToast(a){toast.innerHTML=`<em>Act ${ROMAN[a]}</em>${ACTS[a]}`;gsap.killTweensOf(toast);gsap.timeline().fromTo(toast,{opacity:0,y:16},{opacity:1,y:0,duration:.5,ease:'power3.out'},.5).to(toast,{opacity:0,duration:.6},2.8)}
 
 /* ---------- letterbox on cinematic scenes ---------- */
-const isCine=s=>s&&(s.classList.contains('ci')||s.classList.contains('full')||s.dataset.kind==='impossible'||s.dataset.kind==='film'||(s.dataset.kind==='finale'&&s.classList.contains('fs')));
+const isCine=s=>s&&!s.classList.contains('spot')&&(/* the spot keeps its legal lines: no black bars over it */s.classList.contains('ci')||s.classList.contains('full')||s.dataset.kind==='impossible'||s.dataset.kind==='film'||(s.dataset.kind==='finale'&&s.classList.contains('fs')));
 function letterbox(on){gsap.to([lbT,lbB],{scaleY:on?1:0,duration:.8,ease:'power3.inOut'})}
 
 /* ---------- details: one big idea on screen, the rest on D or the next press ---------- */
@@ -125,11 +125,12 @@ function afterEnter(s){hint(s);ambFor(s);if(s.classList.contains('fusion'))fusio
   if(s.classList.contains('full')){const im=s.querySelector('.img');if(im){killLoops(s);loops.get(s).push(gsap.fromTo(im,{scale:1.18,xPercent:-2},{scale:1.02,xPercent:1.5,duration:22,ease:'none'}))}}
 }
 
-/* ---------- intro: the curtain rises on Wagner, the title lands on the brass ---------- */
+/* ---------- intro: the curtain rises on the orchestra tuning up, the title lands on its first chord ---------- */
 const ci=$('.ci'),cv=$('.ci-v'),cbg=$('.ci-bg'),arm=$('.ci-arm'),cfl=$('.ci-flash');
 const [cLogo,cKick,cH1,cP,cGo]=$$('.ci-txt>*'),[condL,condR]=$$('.ci-cond');
-const wag=new Audio('audio/valkyries_ulm_phil.mp3');wag.preload='metadata';
-const T0=7.0,CUE={logo:8.847,kick:11.192,title:13.514,go:15.906,fadeFrom:24,fadeTo:30};
+const wag=new Audio('audio/site/opening_B_v01.mp3?v=1');wag.preload='metadata';
+/* Suno B, 126 BPM: builds under the curtain, drops on the title, stops when the talk moves on */
+const T0=7.701,CUE={logo:9.603,kick:11.505,title:15.307,go:19.109,fadeFrom:59,fadeTo:59.3};/* cues sit on the downbeats of the track, the title on the drop */
 let quietNext=false;let introState='idle',raf=0,fired={};
 function introEnter(){introReset()}
 /* every time the talk comes back to page 1, the curtain is down again and waits for → */
@@ -206,7 +207,7 @@ function finaleStep(){const f=fin;f.k++;const k=f.k,last=f.vids.length-1;
   if(k<last){f.bs.querySelector('small').textContent=`Layer ${k+1} of ${last}`;f.bs.querySelector('b').textContent=f.steps[k];
     gsap.fromTo(f.bs,{opacity:0,x:-30},{opacity:1,x:0,duration:.6,ease:'power3.out',delay:.25})}
   else{gsap.to(f.bs,{opacity:0,duration:.4});const st=$('.step',f.s);st.textContent=f.steps[k];gsap.fromTo(st,{opacity:0},{opacity:1,duration:.6,delay:1})}
-  if(k===last-1){music.currentTime=232;music.volume=0;music.play().catch(()=>{});gsap.to(music,{volume:.9,duration:.4})}}
+  if(k===last-1){if(soundOn){music.currentTime=15.307;music.volume=.9;music.play().catch(()=>{})}}}
 function finaleReset(s){gsap.set($('.stage',s),{scale:1,x:0,y:0});s.classList.remove('fs');fin=null}
 const finaleMore=()=>fin&&scenes[cur]===fin.s&&fin.k<fin.vids.length-1;
 

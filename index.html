@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/fanout.css?v=1222f">
 <link rel="stylesheet" href="css/abcd.css?v=1222e">
 <link rel="stylesheet" href="css/mobile.css?v=11">
+<link rel="stylesheet" href="css/director.css?v=6">
 </head>
 <body>
 <div class="hexbg"></div>
@@ -37,13 +38,19 @@
     <div class="ci-flash"></div>
   </section>
 
+  <section class="scene film spot" data-kind="film" data-title="The spot" data-sound="1">
+    <video data-src="media/dd/vid/v82_final.mp4" playsinline preload="none"></video>
+    <div class="fcap2"><div class="kick">On air since December 1st</div><h2>Detty December</h2></div>
+    <button class="replay" type="button">↺ Play again</button>
+  </section>
+
   <section class="scene full" data-title="The orchestra">
     <img class="img" src="blender/stage_v06_real_hall.jpg" alt="">
     <div class="shade"></div>
     <div class="copy">
       <div class="kick">The Symphony</div>
       <h2>One brief.<br>One orchestra.</h2>
-      <p>Every musician on this stage is a program. Two conductors lead them. A DJ mixes what they play into the picture you see. Let's meet them, one by one.</p>
+      <p>Everything you just saw started with this page. Every musician on this stage is a program. Two conductors lead them. A DJ mixes what they play into the picture you see. And one person decides what the music should be. Let's meet the orchestra, one by one.</p>
     </div>
     <div class="brief" title="Click to read">
       <div class="pg p2"><img src="media/dd/brief/tvc_brief_p2.jpg" alt="Brief, page 2"></div>
@@ -71,7 +78,7 @@
         <div class="num"><b data-n="1200">$0</b><span>new money out</span></div>
         <ul><li><span>AI tools · 5 weeks</span><b>≈ $1,200</b></li>
         <li><span>Voice actor</span><b>same in both</b></li>
-        <li><span>People</span><b>1 × 5 weeks</b></li>
+        <li><span>The director, already on the team</span><b>1 × 5 weeks</b></li>
         <li><span>Time · brief to on air</span><b>33 days</b></li>
         <li><span>Approved master → 108 files · 117 copies delivered</span><b>7 days</b></li></ul>
       </div>
@@ -80,6 +87,21 @@
     <div class="saved"><span>Saved</span><b data-n="74000">$0</b><em>to</em><b data-n="129000">$0</b></div>
     <div class="out">82 versions · 7 cutdowns · 108 files · 117 deliveries · 12 cities · animated squeezebacks</div>
     <div class="srcs">Agency range: published 2026 production tiers (Vidico: national $50k–500k+ · C&amp;I Studios: professional $25k–100k, broadcast $100k–500k+). Line split: our estimate for this spot. AI tools at list price; Higgsfield Ultra $129/month as paid.</div>
+  </section>
+
+  <section class="scene dsw" data-kind="dsw" data-title="Take the director out" data-sound="1">
+    <div class="scrn">
+      <video class="voff" data-src="media/director/off_v01.mp4" muted playsinline preload="none"></video>
+      <video class="von" data-src="media/dd/vid/v82_final.mp4" muted playsinline preload="none"></video>
+      <div class="noair">No end card. No legal line.<br>This can’t go on air.</div>
+    </div>
+    <div class="side">
+      <div class="kick">So anyone could do this?</div>
+      <h2>Take the director out.</h2>
+      <button class="sw" type="button" role="switch" aria-checked="false"><i class="k"></i><span>Director <b>OFF</b></span></button>
+      <div class="shot"><small></small><p></p><div class="ticks"></div></div>
+      <p class="fine"><span class="state"></span> Same tools and the same person asking. The difference is what he refused.</p>
+    </div>
   </section>
 
   <section class="scene impossible" data-kind="impossible" data-title="Shots a camera can't get" data-sound="1">
@@ -144,13 +166,13 @@
 
   <section class="scene film" data-kind="film" data-title="The film" data-sound="1">
     <video data-src="media/finale/symphony_film.mp4?v=10" playsinline preload="none"></video>
-    <div class="fcap2"><div class="kick">The finale</div><h2>The Symphony</h2><p>Made with the same orchestra, in the same way.</p></div>
+    <div class="fcap2"><div class="kick">The finale</div><h2>The Symphony</h2><p class="dir">Directed by Alex Stanciu</p><p>Played by the same orchestra, in the same way.</p></div>
     <button class="replay" type="button">↺ Play again</button>
   </section>
 
   <section class="scene intro" data-title="Thank you">
     <img class="logo" src="brand/logifuture/logifuture-full-logo.svg" alt="LogiFuture">
-    <h1>One seat.<br><em>One orchestra.</em></h1>
+    <h1>The tools play.<br><em>Someone has to hear<br>the wrong note.</em></h1>
     <p>Alex Stanciu · Video AI Content Creator · LogiFuture</p>
   </section>
 </main>
@@ -165,9 +187,10 @@
 <script src="media/dd/ae_v75.js"></script>
 <script src="media/dd/formats_fps.js?v=1222d"></script>
 <script src="js/abcd.js?v=1222f"></script>
-<script src="js/v3.js?v=1222r"></script>
+<script src="js/v3.js?v=1223f"></script>
 <script src="js/fanout.js?v=1222f"></script>
-<script src="js/cine.js?v=1222u"></script>
+<script src="js/director.js?v=1223f"></script>
+<script src="js/cine.js?v=1223f"></script>
 <script src="js/mobile.js?v=3"></script>
 </body>
 </html>
