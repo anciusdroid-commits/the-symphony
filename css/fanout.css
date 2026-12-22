@@ -35,3 +35,21 @@
 .fanout .fo-lane small{font-size:clamp(13px,.9vw,16px);color:#cfd5e6}
 .fanout .fo-lane .n{font-size:clamp(13px,.9vw,16px)}
 .fanout .fo-ml{font-size:clamp(13px,.95vw,17px);color:#fff}
+/* phone held upright (js adds .fo-portrait): title on top, masters in a row, one row per frame rate */
+.fo-portrait .fo-title{left:12px;right:12px;top:10px;text-align:center}
+.fo-portrait .fo-title small{font-size:10px;letter-spacing:.22em}
+.fo-portrait .fo-title b{font-size:17px}
+.fo-portrait .fo-ml{display:none}
+.fo-portrait .fo-lane{border-top:0;border-left:3px solid var(--c);padding:0 0 0 8px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.fo-portrait .fo-lane b{font-size:24px;margin:0}
+.fo-portrait .fo-lane .n{font-size:11px;font-weight:800}
+.fo-portrait .fo-lane .say{font-size:11px;white-space:normal;line-height:1.2;margin-top:2px}
+.fo-portrait .fo-lane .tc{font-size:11px;margin-top:2px}
+.fo-portrait .fo-lane small{display:none}
+.fo-portrait .fo-cap{bottom:12px;right:96px}
+.fo-portrait .fo-cap small{font-size:10px;letter-spacing:.18em;line-height:1.4}
+.fo-portrait .fo-cap b{font-size:26px}
+.fo-portrait .fo-count{right:12px;bottom:12px}
+.fo-portrait .fo-count b{font-size:42px}
+.fo-portrait .fo-count small{font-size:10px}
+.fo-portrait .fo-lane .say{display:none}

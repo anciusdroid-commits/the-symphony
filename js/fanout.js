@@ -39,26 +39,53 @@ function fanOut(s){
      <div class="fo-title"><small>Media Encoder · step 11</small><b>Two masters, every format</b></div>`;
     const $=q=>T.querySelector(q),m16=$('.m16'),m9=$('.m9'),svg=$('.fo-lines'),box=$('.fo-items'),capS=$('.fo-cap small'),capB=$('.fo-cap b'),cnt=$('.fo-count b');
     T.querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
-    const W=T.clientWidth,H=T.clientHeight,P=22,BAND=128;
+    const W=T.clientWidth,H=T.clientHeight,portrait=H>W*1.15,P=portrait?12:22,BAND=portrait?118:128;
+    T.classList.toggle('fo-portrait',portrait);
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    let hero16,hero9,side16,side9,X0,RW,Y0,RH,HEAD;
+    if(!portrait){
     /* masters: hero in the middle, then a column on the left */
     const aH=Math.min(W*.6/1.6,(H-BAND)*.74),gp=34,hw=aH+aH*.5625+gp,hx=(W-hw)/2,hy=(H-BAND-aH)/2;
-    const hero16={left:hx,top:hy+(aH-aH*.5625)/2,width:aH,height:aH*.5625},hero9={left:hx+aH+gp,top:hy,width:aH*.5625,height:aH};
+    hero16={left:hx,top:hy+(aH-aH*.5625)/2,width:aH,height:aH*.5625};hero9={left:hx+aH+gp,top:hy,width:aH*.5625,height:aH};
     const a1=Math.min(W*.19,(H-BAND-P-70)/1.5625);
-    const side16={left:P,top:P,width:a1,height:a1*.5625},side9={left:P+(a1-a1*.5625)/2,top:P+a1*.5625+44,width:a1*.5625,height:a1};
-    const X0=P+a1+46,RW=W-P-X0,Y0=P,RH=H-BAND-P;
+    side16={left:P,top:P,width:a1,height:a1*.5625};side9={left:P+(a1-a1*.5625)/2,top:P+a1*.5625+44,width:a1*.5625,height:a1};
+    X0=P+a1+46;RW=W-P-X0;Y0=P;RH=H-BAND-P;HEAD=70;
+    }else{
+    /* phone held upright: the masters sit in a row under the title, the files fill the page below */
+    const top=64,hw=W-2*P,h16=hw*.5625,h9=Math.min((H-BAND-top)*.42,hw*.9);
+    hero16={left:P,top:top+10,width:hw,height:h16};hero9={left:(W-h9*.5625)/2,top:top+10+h16+18,width:h9*.5625,height:h9};
+    const sh=Math.min(W*.2,64);
+    side16={left:P,top:top,width:sh/.5625,height:sh};side9={left:P+sh/.5625+12,top:top,width:sh*.5625,height:sh};
+    X0=P;RW=W-2*P;Y0=top+sh+22;RH=H-BAND-Y0;HEAD=0;
+    }
     const capX=X0;$('.fo-cap').style.left=capX+'px';
     /* phase 1: every file at its true proportions, packed */
     const list=F.slice().sort((a,b)=>b.h-a.h||b.w-a.w);
-    const p1=fit(list,X0,Y0+70,RW,RH-70,6).pos,P1=new Map(p1.map(p=>[p.d,p]));
+    const p1=fit(list,X0,Y0+HEAD,RW,RH-HEAD,portrait?4:6).pos,P1=new Map(p1.map(p=>[p.d,p]));
     /* phase 2: one lane per frame rate */
     const tot={};list.forEach(d=>{const g=grp(d);tot[g]=(tot[g]||0)+d.w*d.h});
-    const wt=GR.map(g=>Math.max(.12,Math.sqrt(tot[g.k]||1))),ws=wt.reduce((a,b)=>a+b,0),LG=18;let lx=X0;
-    const lanes=GR.map((g,k)=>{const w=(RW-LG*3)*wt[k]/ws;const L={g,x:lx,w,list:list.filter(d=>grp(d)===g.k)};lx+=w+LG;return L});
-    const minW=RW*.17;lanes.forEach(L=>{if(L.w<minW){const add=minW-L.w;L.w=minW;const big=lanes.reduce((a,b)=>b.w>a.w?b:a);big.w-=add}});
-    lx=X0;lanes.forEach(L=>{L.x=lx;lx+=L.w+LG});
-    const P2=fitLanes(lanes,Y0+70,RH-70,5,124);
-    lanes.forEach(L=>{const el=T.querySelector(`.fo-lane[data-k="${L.g.k}"]`);Object.assign(el.style,{left:L.x+'px',top:(Y0+70)+'px',width:L.w+'px'});el.querySelector('.n').textContent=L.list.length+' files';L.el=el});
+    const wt=GR.map(g=>Math.max(.12,Math.sqrt(tot[g.k]||1))),ws=wt.reduce((a,b)=>a+b,0),LG=portrait?10:18;
+    let lanes,P2;
+    if(!portrait){
+      let lx=X0;
+      lanes=GR.map((g,k)=>{const w=(RW-LG*3)*wt[k]/ws;const L={g,x:lx,w,list:list.filter(d=>grp(d)===g.k)};lx+=w+LG;return L});
+      const minW=RW*.17;lanes.forEach(L=>{if(L.w<minW){const add=minW-L.w;L.w=minW;const big=lanes.reduce((a,b)=>b.w>a.w?b:a);big.w-=add}});
+      lx=X0;lanes.forEach(L=>{L.x=lx;lx+=L.w+LG});
+      P2=fitLanes(lanes,Y0+70,RH-70,5,124);
+      lanes.forEach(L=>{const el=T.querySelector(`.fo-lane[data-k="${L.g.k}"]`);Object.assign(el.style,{left:L.x+'px',top:(Y0+70)+'px',width:L.w+'px'});el.querySelector('.n').textContent=L.list.length+' files';L.el=el});
+    }else{
+      /* upright: one row per frame rate — the label on the left, its files packed on the right */
+      const LAB=Math.min(118,W*.34),FX=X0+LAB+8,FW=RW-LAB-8;let ly=Y0;
+      const hs=GR.map((g,k)=>Math.max(.13,wt[k]/ws));const hsum=hs.reduce((a,b)=>a+b,0);
+      lanes=GR.map((g,k)=>{const h=(RH-LG*3)*hs[k]/hsum;return {g,h,list:list.filter(d=>grp(d)===g.k)}});
+      const MINH=62;lanes.forEach(L=>{if(L.h<MINH){const add=MINH-L.h;L.h=MINH;const big=lanes.reduce((a,b)=>b.h>a.h?b:a);big.h-=add}});
+      lanes.forEach(L=>{L.y=ly;ly+=L.h+LG});
+      let lo=0,hi=.5;const ok=m=>lanes.every(L=>{const r=pack(L.list,0,0,FW,L.h,m,3);return r.used<=L.h&&r.pos.every(q=>q.w<=FW)});
+      for(let i=0;i<32;i++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}
+      P2=new Map();lanes.forEach(L=>{const r=pack(L.list,0,0,FW,L.h,lo,3),dy=(L.h-r.used)/2;
+        r.rows.forEach(row=>row.forEach(q=>{q.x+=FX;q.y+=L.y+Math.max(0,dy);P2.set(q.d,q)}))});
+      lanes.forEach(L=>{const el=T.querySelector(`.fo-lane[data-k="${L.g.k}"]`);Object.assign(el.style,{left:X0+'px',top:L.y+'px',width:LAB+'px',height:L.h+'px'});el.querySelector('.n').textContent=L.list.length+' files';L.el=el});
+    }
     /* items + threads from their master */
     const NS='http://www.w3.org/2000/svg';
     const items=list.map(d=>{const from9=d.h>d.w*1.15;const src=from9?side9:side16;const a=P1.get(d),b=P2.get(d);
