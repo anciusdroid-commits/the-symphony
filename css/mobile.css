@@ -11,7 +11,7 @@
   .arrows button{width:46px;height:46px}
   body.ui-idle #sound,body.ui-idle .arrows{opacity:1!important}
   .lbox{display:none}
-  #acttoast{left:16px!important;top:60px!important;font-size:11px!important;padding:7px 12px!important;letter-spacing:.3em}
+  #acttoast{left:50%!important;top:auto!important;bottom:76px!important;transform:translateX(-50%)!important;font-size:11px!important;padding:7px 12px!important;letter-spacing:.3em}
   #ctoast{top:60px;right:16px}
 
   /* every content page scrolls inside itself */
