@@ -128,7 +128,7 @@ function afterEnter(s){hint(s);ambFor(s);if(s.classList.contains('fusion'))fusio
 /* ---------- intro: the curtain rises on Wagner, the title lands on the brass ---------- */
 const ci=$('.ci'),cv=$('.ci-v'),cbg=$('.ci-bg'),arm=$('.ci-arm'),cfl=$('.ci-flash');
 const [cLogo,cKick,cH1,cP,cGo]=$$('.ci-txt>*'),[condL,condR]=$$('.ci-cond');
-const wag=new Audio('audio/valkyries_ulm_phil.mp3');wag.preload='auto';
+const wag=new Audio('audio/valkyries_ulm_phil.mp3');wag.preload='metadata';
 const T0=7.0,CUE={logo:8.847,kick:11.192,title:13.514,go:15.906,fadeFrom:24,fadeTo:30};
 let quietNext=false;let introState='idle',raf=0,fired={};
 function introEnter(){introReset()}

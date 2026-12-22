@@ -391,7 +391,7 @@ function orbitRun(s,L){const vs=s.querySelectorAll('.fig.orbit video');if(vs.len
 function fitRight(s){const R=s.querySelector('.right');if(!R)return;R.style.zoom=1;const avail=innerHeight-150;let h=0;[...R.children].forEach(c=>h+=c.offsetHeight+18);if(h>avail)R.style.zoom=Math.max(.8,avail/h)}
 addEventListener('resize',()=>{const s=scenes[cur];s&&fitRight(s)});
 /* sound */
-let soundOn=false;const music=new Audio('audio/valkyries_ulm_phil.mp3');music.preload='auto';
+let soundOn=false;const music=new Audio('audio/valkyries_ulm_phil.mp3');music.preload='none';
 const sb=document.getElementById('sound');sb.onclick=()=>{soundOn=!soundOn;sb.classList.toggle('on',soundOn);sb.textContent=soundOn?'Sound on':'Sound off';const s=scenes[cur];if(s){s.querySelectorAll('video').forEach(v=>v.muted=!(soundOn&&s.dataset.sound));if(s.dataset.kind==='finale'){if(soundOn){music.currentTime=232;music.play()}else music.pause()}}};
 /* deck */
 const scenes=[...document.querySelectorAll('.scene')];let cur=-1,busy=false;
@@ -405,18 +405,27 @@ const toc=document.createElement('div');toc.id='toc';
 const chs=[];sInfo.forEach(x=>{let g=chs[chs.length-1];if(!g||g.ch!==x.ch){g={ch:x.ch,items:[]};chs.push(g)}g.items.push(x)});
 toc.innerHTML=`<div class="th"><b>All pages</b><input type="search" placeholder="Search a page…  (Esc to close)"><button class="tx" type="button" aria-label="Close">✕</button></div><div class="tg">${chs.map(g=>`<div class="tc"><h5>${g.ch}</h5>${g.items.map(x=>`<a data-i="${x.i}">${x.img?`<img src="${x.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ni'}))">`:x.vid?`<video src="${x.vid}#t=1" muted preload="metadata"></video>`:'<span class="ni"></span>'}<span class="nt"><em>${x.i+1}</em>${x.t}</span></a>`).join('')}</div>`).join('')}</div>`;
 document.body.appendChild(toc);
-const tocOpen=o=>{toc.classList.toggle('on',o);if(o){toc.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',+a.dataset.i===cur));const c=toc.querySelector('a.cur');if(c)c.scrollIntoView({block:'center'});const inp=toc.querySelector('input');inp.value='';filt('');setTimeout(()=>inp.focus(),50)}};
+const tocOpen=o=>{toc.classList.toggle('on',o);if(o){wakeVids(toc,'metadata');toc.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',+a.dataset.i===cur));const c=toc.querySelector('a.cur');if(c)c.scrollIntoView({block:'center'});const inp=toc.querySelector('input');inp.value='';filt('');setTimeout(()=>inp.focus(),50)}};
 const filt=q=>{q=q.toLowerCase();toc.querySelectorAll('.tc').forEach(c=>{let n=0;c.querySelectorAll('a').forEach(a=>{const ok=!q||a.textContent.toLowerCase().includes(q)||c.querySelector('h5').textContent.toLowerCase().includes(q);a.style.display=ok?'':'none';n+=ok});c.style.display=n?'':'none'})};
 toc.querySelector('input').oninput=e=>filt(e.target.value);
 toc.querySelector('input').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){const a=[...toc.querySelectorAll('a')].find(a=>a.style.display!=='none');if(a)a.click()}if(e.key==='Escape')tocOpen(false)};
-toc.querySelectorAll('a').forEach(a=>a.onclick=()=>{tocOpen(false);go(+a.dataset.i)});toc.querySelector('.tx').onclick=()=>tocOpen(false);
+toc.querySelectorAll('a').forEach(a=>a.onclick=()=>{tocOpen(false);go(+a.dataset.i)});
+/* v3 · fast first load: no video downloads until its page is (about to be) on screen */
+document.querySelectorAll('video[src]').forEach(v=>{if(v.closest('.ci'))return;v.dataset.src=v.getAttribute('src');v.removeAttribute('src');v.preload='none'});
+/* pictures too: only the first pages load at once, the rest when their page comes up (and the page list when it opens) */
+scenes.forEach((sc,i)=>{if(i>2)sc.querySelectorAll('img[src]').forEach(im=>{im.dataset.src=im.getAttribute('src');im.removeAttribute('src')})});
+toc.querySelectorAll('img[src]').forEach(im=>{im.dataset.src=im.getAttribute('src');im.removeAttribute('src')});
+function wakeVids(s,pre){if(!s)return;s.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;delete im.dataset.src});
+  s.querySelectorAll('video[data-src]').forEach(v=>{v.preload=pre||'auto';v.src=v.dataset.src;delete v.dataset.src})}
+window.wakeVids=wakeVids;
+toc.querySelector('.tx').onclick=()=>tocOpen(false);
 toc.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
 const mb=document.createElement('button');mb.id='menu';mb.type='button';mb.title='All pages (M)';mb.innerHTML='<i></i><i></i><i></i>';mb.onclick=()=>tocOpen(!toc.classList.contains('on'));document.querySelector('.arrows').prepend(mb);
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='m'||e.key==='M'){e.preventDefault();tocOpen(!toc.classList.contains('on'))}else if(e.key==='Escape'&&toc.classList.contains('on'))tocOpen(false)},{capture:true});
 
 const loops=new Map();
 function killLoops(s){(loops.get(s)||[]).forEach(t=>t.kill());loops.set(s,[])}
-function enter(s){
+function enter(s){{const i=scenes.indexOf(s);wakeVids(s);wakeVids(scenes[i+1]);wakeVids(scenes[i+2],'metadata')}
   killLoops(s);const L=loops.get(s);const tl=gsap.timeline();
   if(s.dataset.kind==='char'){
     fitRight(s);
