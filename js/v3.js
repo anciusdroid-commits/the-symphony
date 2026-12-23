@@ -537,15 +537,7 @@ function enter(s){{const i=scenes.indexOf(s);wakeVids(s);wakeVids(scenes[i+1]);w
     const playK=()=>{vids.forEach((v,i)=>{gsap.to(v,{opacity:i===k?1:0,duration:.6});if(i===k){v.currentTime=0;v.muted=true;v.play().catch(()=>{})}else v.pause()});stepEl.textContent=steps[k];gsap.fromTo(stepEl,{opacity:0,y:10},{opacity:1,y:0,duration:.5})};
     playK();const iv=setInterval(()=>{k=Math.min(k+1,vids.length-1);playK();if(k===vids.length-1)clearInterval(iv)},5200);L.push({kill:()=>clearInterval(iv)});
   }else if(s.dataset.kind==='credits'){L.push(creditsRun(s));
-  }else if(s.dataset.kind==='bill'){
-    tl.from(s.querySelector('.kick'),{opacity:0,y:-10,duration:.5},.1).from(s.querySelector('h2'),{opacity:0,y:30,duration:.7,ease:'power3.out'},.2)
-      .from(s.querySelectorAll('.col'),{opacity:0,y:40,duration:.8,stagger:.25,ease:'power3.out'},.5)
-      .from(s.querySelectorAll('.col li'),{opacity:0,x:-20,duration:.45,stagger:.12},1.1)
-      .fromTo(s.querySelector('.bar .ag'),{scaleX:0},{scaleX:1,duration:1.6,ease:'power3.out'},2.2)
-      .fromTo(s.querySelector('.bar .us'),{scaleX:0},{scaleX:1,duration:.6,ease:'power3.out'},3.4)
-      .from(s.querySelector('.out'),{opacity:0,y:20,duration:.6},3.8).from(s.querySelector('.srcs'),{opacity:0,duration:.6},4.2);
-    tl.from(s.querySelector('.saved'),{opacity:0,scale:.9,duration:.7,ease:'back.out(2)'},4.0);
-    s.querySelectorAll('.num b,.saved b').forEach((b,k)=>{const o={n:0};L.push(gsap.to(o,{n:+b.dataset.n,duration:1.8,delay:.9+k*.4,ease:'power2.out',delay:b.closest('.saved')?4.1:.9+k*.4,onUpdate:()=>b.textContent='$'+Math.round(o.n).toLocaleString('en-US')}))});
+  }else if(s.dataset.kind==='bill'){L.push(billRun(s));
   }else if(s.dataset.kind==='film'){
     const v=s.querySelector('video'),cap=s.querySelector('.fcap2'),rp=s.querySelector('.replay');
     const play=()=>{v.currentTime=0;v.muted=!soundOn;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});gsap.fromTo(cap,{opacity:0,y:30},{opacity:1,y:0,duration:.8,delay:.3});gsap.to(cap,{opacity:0,duration:.8,delay:3.2});gsap.set(rp,{opacity:0,pointerEvents:'none'})};
