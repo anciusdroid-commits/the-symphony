@@ -83,13 +83,13 @@ function swapTo(prev,next){
 go=function(n){
   if(cur===0&&(n<0||n===0)){lowerCurtain();return}
   /* wheel, arrows on the page: same steps as the → key */
-  if(cur===0&&n===1&&!quietNext){if(introState==='idle')startIntro();else if(introState==='ready')enterHall();return}
-  if(busy||n<0||n>=scenes.length||n===cur)return;
+  if(cur===0&&n===1&&!quietNext){if(busy){rush();return}if(introState==='idle')startIntro();else if(introState==='playing')showAll();else enterHall();return}
+  if(n<0||n>=scenes.length||n===cur)return;if(busy)rush();
   const prev=scenes[cur],next=scenes[n],dir=n>cur?1:-1;
   const actChange=prev&&actOf(n)!==actOf(cur);
   if(!prev){swapTo(null,next);gsap.set(next,{opacity:1})}
   else{busy=true;if(quietNext)quietNext=false;else sfx(actChange?'act':whoosh());
-    gsap.timeline({onComplete:()=>busy=false})
+    pageTl=gsap.timeline({onComplete:()=>busy=false});pageTl
       .to(prev,{scale:dir>0?1.28:.86,opacity:0,duration:.46,ease:'power2.in'},0)
       .fromTo(streak,{xPercent:dir>0?-190:190,opacity:1},{xPercent:dir>0?190:-190,duration:.62,ease:'power3.inOut'},.1)
       .set(streak,{opacity:0},.72)
@@ -186,14 +186,19 @@ function tick(){raf=requestAnimationFrame(tick);const t=Math.max(wag.currentTime
 function showAll(quiet){if(cv.paused)cv.play().catch(()=>{});Object.keys(CUE).forEach(k=>fired[k]=1);gsap.set(arm,{display:'none'});gsap.set(cbg,{opacity:1});
   gsap.to([cLogo,cKick,cH1,cP,cGo],{opacity:1,y:0,scale:1,duration:quiet?.6:.4,stagger:.06});gsap.to([condL,condR],{opacity:1,x:0,duration:.8});
   introState='ready';body.classList.remove('cine-intro')}
+let pageTl=null;const rush=()=>{if(!busy)return false;busy=false;if(pageTl){const t=pageTl;pageTl=null;t.progress(1)}return true};window.rush=rush;
 function enterHall(){if(busy)return;busy=true;sfx('push');gsap.to(wag,{volume:0,duration:1.4,onComplete:()=>wag.pause()});cancelAnimationFrame(raf);
   if(!soundOn)sb.click();
-  gsap.timeline({onComplete:()=>{busy=false;quietNext=true;go(1)}})
+  pageTl=gsap.timeline({onComplete:()=>{busy=false;quietNext=true;go(1)}});pageTl
     .to(ci.querySelector('.ci-txt'),{opacity:0,y:-30,duration:.6,ease:'power2.in'},0)
     .to([condL],{x:'-40vw',opacity:0,duration:1.2,ease:'power3.in'},0).to([condR],{x:'40vw',opacity:0,duration:1.2,ease:'power3.in'},0)
     .to(cbg,{scale:2.6,duration:1.35,ease:'power3.in'},0).to(cbg,{opacity:0,duration:.35},1.05)}
 cGo.onclick=e=>{e.stopPropagation();introState==='ready'?enterHall():showAll()};
-arm.onclick=()=>startIntro();
+/* a click anywhere on page 1: raise the curtain, then everything at once, then in */
+ci.addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;if(busy){rush();return}if(introState==='idle')startIntro();else if(introState==='playing')showAll();else enterHall()});
+arm.addEventListener('click',e=>{if(!ci.contains(arm)){if(busy){rush();return}if(introState==='idle')startIntro();else if(introState==='playing')showAll();else enterHall()}});
+/* a double click on any other page: next page */
+addEventListener('dblclick',e=>{if(cur<1||(e.target.closest&&e.target.closest('button,a,input,canvas,.brief,.code,.pcode,#toc,#nav')))return;const g=getSelection();if(g)g.removeAllRanges();go(cur+1)});
 body.classList.add('cine-intro','ci-on');gsap.set(cbg,{opacity:0});
 /* back to the intro later: everything is already shown */
 const _ciRestore=()=>{gsap.set(ci.querySelector('.ci-txt'),{opacity:1,y:0});gsap.set(cbg,{opacity:1,scale:1.15})};
@@ -234,7 +239,9 @@ addEventListener('keydown',e=>{
   if(k==='Home'){stop();if(cur!==0)go(0);else lowerCurtain();return}
   if(PREV.includes(k)&&cur===0){stop();lowerCurtain();return}
   if(!NEXT.includes(k))return;
-  if(busy){stop();return}
+  if(e.repeat&&busy){stop();return}
+  if(busy&&s&&s.classList.contains('ci')){stop();rush();return}
+  if(busy)rush();
   if(s&&s.classList.contains('ci')){stop();if(introState==='idle')startIntro();else if(introState==='playing')showAll();else enterHall();return}
   if(hasDet(s)){stop();openDet(s);return}
   if(finaleMore()){stop();finaleStep();return}
