@@ -184,7 +184,7 @@ no logos, no readable text, no children
   {title:'One prompt, built block by block',cap:'The shop shot. Each block added to the prompt — and the take that shows what went wrong without the next one. Click to add the next block.',g:'g1',special:'pbuild',sound:true},
   {title:'The generations',cap:'Every shot, from its first take to the one that aired. Each flip is a take we threw away — and the hallucination that killed it.',g:'sb',special:'gevo'},
    {title:'From 720p to 4K',cap:'Every try is 720p. The one we approve goes through Topaz and comes out in 4K.',g:'g1',special:'upscale'}],
- cello:[{title:'From v1 to v82',cap:'The same 12 moments of the spot, version after version — from the first draft to the master that aired. Every change is a fix.',g:'sb',special:'vevo'},{title:'From animatic to v77',cap:'The same 30 seconds, rebuilt again and again: animatic with temp voice → first drafts → the version that went on air.',g:'g4',items:[V(DD+'vid/animatic.mp4','<b>Animatic</b> · temp VO'),V(DD+'vid/draft_v10.mp4','<b>Draft v10</b>'),V(DD+'vid/draft_v22.mp4','<b>Draft v22</b>'),V(DD+'vid/v65.mp4','<b>v65</b> · digital')]}],
+ cello:[{title:'From v1 to v82',cap:'The same 12 moments of the spot, version after version — from the first draft to the master that aired. Every change is a fix.',g:'sb',special:'vevo'},{title:'Every frame, every sound',cap:'The picture, checked frame by frame. The sound, measured on every file.',g:'g1',special:'qc'},{title:'From animatic to v77',cap:'The same 30 seconds, rebuilt again and again: animatic with temp voice → first drafts → the version that went on air.',g:'g4',items:[V(DD+'vid/animatic.mp4','<b>Animatic</b> · temp VO'),V(DD+'vid/draft_v10.mp4','<b>Draft v10</b>'),V(DD+'vid/draft_v22.mp4','<b>Draft v22</b>'),V(DD+'vid/v65.mp4','<b>v65</b> · digital')]}],
  brass:[{title:'Casting the music',cap:'Three tracks tried against the picture before one won. Press play.',g:'g3',items:[A(DD+'aud/music_v1_amapiano.mp3','v1 · afro-amapiano'),A(DD+'aud/music_v2_logdrum.mp3','v2 · Detty party, log drum'),A(DD+'aud/music_final.mp3','final · Nothing Faster')]}],
  soloist:[{title:'A guide voice, then a real one',cap:'ElevenLabs voices came first — a guide track to time the cut and to brief the actor. The final voice-over is a real voice actor. Press play.',g:'g3',items:[A(DD+'aud/vo_temp.mp3','ElevenLabs guide · temp'),A(DD+'aud/vo_v2_oladeep.mp3','ElevenLabs guide · v2 Ola, deep'),A(DD+'aud/vo_v2_commentator.mp3','ElevenLabs guide · v2 NG commentator'),A(DD+'aud/vo_v3_oladeep.mp3','ElevenLabs guide · v3 Ola, deep'),A(DD+'aud/vo_v3_commentator.mp3','ElevenLabs guide · v3 NG commentator'),A(DD+'aud/final_mix_actor.mp3','<b>Final · real voice actor</b> · v82 mix')]}],
  perc:[{title:'Every hit, its own sound',cap:'Shimmer on the ticket, the drone dive, the tile hits, the TV whips, the boom on the fly-through — each one on its frame.',g:'g2',items:[V(DD+'vid/v77.mp4','<b>v77</b> · listen to the SFX',true),{t:'code',lab:'<b>SFX layer</b> · Detty December',text:`00.0  ticket shimmer · party
@@ -276,6 +276,7 @@ const VEVO={ids:['v01','v07','v09','v12','v19','v26','v32','v39','v65','v75','v7
  moments:['0:01 the ticket','0:04 Lagos','0:05 the dive','0:07 the shop','0:09 the goal','0:10 on the TV','0:13 the prizes','0:16 into the Smart TV','0:17 sports','0:19 virtuals','0:22 the flip','0:26 the finale']};
 function special(kind){
   if(kind==='abcd'&&typeof abcdHTML==='function')return abcdHTML();
+  if(kind==='qc'&&typeof qcHTML==='function')return qcHTML();
   if(kind==='fanout')return '<div class="tile fanout"></div>';
   if(kind==='upscale')return '<div class="tile upscale"></div>';
   if(kind==='onecomp')return `<div class="tile onecomp"><div class="oc m"><video src="${DD}vid/v82_final.mp4" muted loop playsinline></video><div class="lab"><b>Master comp</b> · TVC 16:9 · 3840×2160 · 175 layers</div></div>
@@ -347,7 +348,7 @@ function pracScene(c,P,j,tot,kOver){
 }
 const before=document.getElementById('chars-anchor');
 /* 23 Dec · pages taken out because the ones around them say the same thing. Delete a name here to bring its page back */
-const CUT=new Set(['How we prompt now','Every screen','All together','Every credit, approved','From animatic to v77','The machine behind it','The brief']);
+const CUT=new Set(['How we prompt now','Every screen','All together','Every credit, approved','From animatic to v77','The machine behind it','The brief','From 720p to 4K','Quality control, frame by frame']);
 CHARS.forEach(c=>{PRAC[c.id]=PRAC[c.id].filter(P=>!CUT.has(P.title))});
 document.querySelectorAll('.scene[data-title]').forEach(e=>{if(CUT.has(e.dataset.title))e.remove()});
 const LATE={};CHARS.forEach(c=>PRAC[c.id].forEach(P=>{if(P.late)(LATE[P.late]=LATE[P.late]||[]).push([c,P])}));
@@ -510,6 +511,7 @@ function enter(s){{const i=scenes.indexOf(s);wakeVids(s);wakeVids(scenes[i+1]);w
     if(s.dataset.special==='fanout'&&typeof fanOut==='function')L.push(fanOut(s));
     if(s.dataset.special==='upscale'&&typeof upScale==='function')L.push(upScale(s));
     if(s.dataset.special==='abcd'&&typeof abcdRun==='function')L.push(abcdRun(s));
+    if(s.dataset.special==='qc'&&typeof qcRun==='function')L.push(qcRun(s));
     if(s.dataset.special==='gevo'||s.dataset.special==='vevo')L.push(evoRun(s,s.dataset.special));
     if(s.dataset.special==='six'){tl.from(s.querySelectorAll('.six .st'),{opacity:0,y:30,duration:.55,stagger:.22,ease:'power3.out'},.8);s.querySelectorAll('.six video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})})}
     if(s.dataset.special==='tree'){tl.from(s.querySelectorAll('.tree .fold'),{opacity:0,y:20,duration:.45,stagger:.06,ease:'power3.out'},.7).from(s.querySelectorAll('.tree .subs span'),{opacity:0,duration:.25,stagger:.008},1.1);
