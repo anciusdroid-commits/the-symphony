@@ -65,7 +65,7 @@ const sig=s=>{if(s.dataset.id==='stage')return burst(s,5.7);if(s.dataset.id==='c
 document.getElementById('sound').addEventListener('click',()=>{if(!soundOn)Object.values(SIG).forEach(a=>a.pause())});
 const e0=enter;
 enter=function(s){
-  if(s!==D&&!s.classList.contains('director')){e0(s);if(s.classList.contains('char'))sig(s);else if(s.dataset.title==='The orchestra'||s.dataset.kind==='bill')setTimeout(()=>{if(scenes[cur]===s)burst(s,1.9)},0);return}
+  if(s!==D&&!s.classList.contains('director')){e0(s);if(s.classList.contains('char'))sig(s);else if(s.dataset.title==='The orchestra')setTimeout(()=>{if(scenes[cur]===s)burst(s,1.9)},0);return}
   const i=scenes.indexOf(s);wakeVids(s);wakeVids(scenes[i+1]);wakeVids(scenes[i+2],'metadata');killLoops(s);const L=loops.get(s),tl=gsap.timeline();
   if(s===D){flipped=false;k=-1;von.volume=0;set(false);start();cancelAnimationFrame(raf);loop();
     tl.from(q('.scrn'),{opacity:0,scale:.95,duration:.8,ease:'power3.out'},.1).from(D.querySelectorAll('.side>*'),{opacity:0,y:24,duration:.6,stagger:.12,ease:'power3.out'},.35);

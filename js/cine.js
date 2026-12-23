@@ -55,7 +55,7 @@ const say=t=>{ctoast.textContent=t;gsap.killTweensOf(ctoast);gsap.timeline().to(
 /* ---------- acts ---------- */
 const ACTS=['Overture','The delivery','Production','The edit','The result'];
 const firstOf=ch=>{const x=sInfo.find(x=>x.ch===ch);return x?x.i:1e9};
-const START=[0,scenes.findIndex(s=>s.dataset.id==='stage'),scenes.findIndex(s=>s.classList.contains('dsw'))+1,firstOf('Premiere'),scenes.findIndex(s=>s.dataset.kind==='bill')];
+const START=[0,scenes.findIndex(s=>s.dataset.id==='stage'),scenes.findIndex(s=>s.classList.contains('dsw'))+1,firstOf('Premiere'),scenes.findIndex(s=>s.dataset.title==='The screen'||s.dataset.kind==='finale')];
 const actOf=i=>{let a=0;START.forEach((s,k)=>{if(i>=s)a=k});return a};
 const acts=mk('div','acts');acts.innerHTML=ACTS.map(()=>'<i><b></b></i>').join('');
 function paintActs(i){const a=actOf(i);[...acts.children].forEach((el,k)=>{const end=(START[k+1]??scenes.length),len=end-START[k];el.firstChild.style.transform=`scaleX(${k<a?1:k>a?0:((i-START[k]+1)/len)})`})}

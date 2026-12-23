@@ -405,6 +405,8 @@ const sb=document.getElementById('sound');sb.onclick=()=>{soundOn=!soundOn;sb.cl
   for(let e=st;e&&(e===st||e.dataset.kind==='prac');e=e.nextElementSibling)out.push(e);
   const sw=document.querySelector('.scene.dsw');if(sw)out.push(sw);
   out.forEach(e=>{e.dataset.block='delivery';ref.after(e);ref=e;if(e.dataset.kind==='prac'){const k=e.querySelector('.kick');if(k)k.textContent='Detty December · the delivery';e.dataset.title='Media Encoder · Detty December'}});
+  /* 23 Dec: right after the spot, before the brief: what it would have cost, why it could not be filmed, and with what it was made */
+  ['bill','impossible','wall'].forEach(k=>{const e=document.querySelector('.scene[data-kind="'+k+'"]');if(e)brief.before(e)});
   const ch=[...document.querySelectorAll('.scene.char')];ch.forEach((s,i)=>s.querySelector('.idx').textContent=String(i+1).padStart(2,'0')+' / '+String(ch.length).padStart(2,'0'))})();
 /* deck */
 const scenes=[...document.querySelectorAll('.scene')];let cur=-1,busy=false;
