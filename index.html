@@ -12,8 +12,9 @@
 <link rel="stylesheet" href="css/abcd.css?v=1222e">
 <link rel="stylesheet" href="css/qc.css?v=1">
 <link rel="stylesheet" href="css/onepic.css?v=1">
-<link rel="stylesheet" href="css/bill.css?v=2">
-<link rel="stylesheet" href="css/trio.css?v=2">
+<link rel="stylesheet" href="css/bill.css?v=3">
+<link rel="stylesheet" href="css/trio.css?v=3">
+<link rel="stylesheet" href="css/where.css?v=1">
 <link rel="stylesheet" href="css/mobile.css?v=11">
 <link rel="stylesheet" href="css/director.css?v=9">
 </head>
@@ -42,9 +43,10 @@
     <div class="ci-flash"></div>
   </section>
 
-  <section class="scene film spot" data-kind="film" data-title="The spot" data-sound="1">
-    <video data-src="media/dd/vid/v82_final.mp4" playsinline preload="none"></video>
-    <div class="fcap2"><div class="kick">On air since December 1st</div><h2>Detty December</h2></div>
+  <section class="scene film spot" data-kind="film" data-title="The spot, everywhere" data-sound="1">
+    <video data-src="media/dd/vid/where_v1.mp4" playsinline preload="none"></video>
+    <div class="fcap2" hidden></div>
+    <div class="wl"><b></b><span></span></div>
     <button class="replay" type="button">↺ Play again</button>
   </section>
 
@@ -68,13 +70,26 @@
   <section class="scene bill three" data-kind="bill" data-title="The bill">
     <div class="kick">Detty December · the bill</div>
     <h2>What would it have cost?</h2>
-    <p class="v3sub">A 30″ TV spot and 108 files. Estimates.</p>
-    <div class="v3">
-      <div class="v3c f"><div class="v3t"><b>$75,000 – 135,000</b><u style="height:78%"><i style="height:55.56%"></i></u></div><div class="v3l"><strong>Filmed</strong><span>crew, cast, night aerials, VFX</span></div></div>
-      <div class="v3c a"><div class="v3t"><b>$60,000 – 80,000</b><u style="height:46.22%"><i style="height:75%"></i></u></div><div class="v3l"><strong>An AI agency</strong><span>the same tools, their team</span></div></div>
-      <div class="v3c u"><div class="v3t"><b>≈ $1,200</b><div class="v3p">in subscriptions</div><u style="height:.69%"><i style="height:100%"></i></u></div><div class="v3l"><strong>Made in-house</strong><span>in under a month of work</span></div></div>
+    <p class="v3sub">The spot and the 108 files. Rough estimates.</p>
+    <div class="h3">
+      <div class="h3r f"><div class="h3l"><strong>Filmed</strong><span>crew, cast, night aerials, VFX</span></div><div class="h3b" style="--w:88vw"><u style="width:88vw;--lo:55%"></u><div class="h3n">$75 – 135k</div></div></div>
+      <div class="h3r a"><div class="h3l"><strong>An AI agency</strong><span>the same tools, their team</span></div><div class="h3b" style="--w:52vw"><u style="width:52vw;--lo:75%"></u><div class="h3n">$60 – 80k</div></div></div>
+      <div class="h3r u"><div class="h3l"><strong>Made in-house</strong><span>in under a month of work</span></div><div class="h3b"><u style="width:.8vw"></u><div class="h3n">≈ $1k<small>in subscriptions</small></div></div></div>
     </div>
     <div class="srcs">Our estimates for this campaign, from published 2026 rates. Filmed: Vidico, C&amp;I Studios. AI agency: Neverframe, Social Operator for a broadcast-level spot; Progression for versions. Subscriptions at list price, counted for two full months.</div>
+  </section>
+
+  <section class="scene reach" data-kind="reach" data-title="How many saw it">
+    <div class="rh"><div class="kick">Detty December · the first three weeks</div><h2>And how many saw it?</h2></div>
+    <div class="rcs">
+      <figure class="rc y"><video data-src="media/dd/vid/v82_final.mp4" muted loop playsinline preload="none"></video><b>2.5M</b><span>YouTube</span></figure>
+      <figure class="rc i"><video data-src="media/dd/fmt/move_vertical.mp4" muted loop playsinline preload="none"></video><b>3M</b><span>Instagram</span></figure>
+    </div>
+    <div>
+      <div class="rn"><b>5.5</b><i>M</i></div><p>views, on two channels alone</p>
+      <ul class="rl"><li><b>38,700</b> likes on Instagram</li><li><b>+2M</b> views on two creators’ reels for the campaign</li></ul>
+    </div>
+    <p class="rf">Not counted here: TV, the streets, every other channel. Public counters, 24 December 2026.</p>
   </section>
 
   <section class="scene dsw" data-kind="dsw" data-title="Take the director out" data-sound="1">
@@ -96,26 +111,20 @@
     <video data-src="media/dd/vid/parachute_shot.mp4" muted playsinline loop preload="metadata"></video>
     <div class="shade"></div>
     <div class="copy">
-      <div class="kick">Detty December · one shot of the spot</div>
+      <div class="kick">And by the way</div>
       <h2>Some shots<br><span class="g">can't be filmed.</span></h2>
       <p>The camera follows a gift on a parachute, over Lagos at night, all the way into a packed betting shop. In one move.</p>
-      <ul class="need">
-        <li><b>A night drone over a city</b><span>flight permits, a pilot, a second unit</span></li>
-        <li><b>A parachute drop</b><span>that lands on a mark, take after take</span></li>
-        <li><b>A real shop, dressed and lit</b><span>a cast of extras, the same faces in every take</span></li>
-        <li><b>One continuous move</b><span>from the sky to the doorway</span></li>
-      </ul>
-      <p class="ai"><b>On a real set:</b> absurdly expensive, if it works at all.<br><b>Here:</b> a Blender camera move, a cast sheet and a prompt.</p>
+      <p class="ai"><b>On a real set:</b> absurdly expensive, if it works at all.</p>
     </div>
     <div class="tag">Detty December · v82 · 4.1 – 9.6 s · generated</div>
   </section>
 
   <section class="scene trio" data-kind="trio" data-title="Quality, quantity, speed">
-    <div class="tq-w"></div>
+    <div class="tq-w"><video data-src="media/dd/vid/wall_v1.mp4" muted playsinline preload="none"></video></div>
     <div class="tq-v"><video data-src="media/dd/vid/v82_final.mp4" muted loop playsinline preload="none"></video></div>
     <div class="tq-s"></div>
     <div class="tq-b"><h2>Quality</h2><p>On national TV, in 4K</p></div>
-    <div class="tq-b"><h2>Quantity</h2><p><b class="tq-n">108</b> files, for 12 cities</p></div>
+    <div class="tq-b"><h2>Quantity</h2><p><b class="tq-n">108</b> files. 46 resolutions. 12 cities.</p></div>
     <div class="tq-b"><h2>Speed</h2><p><b class="tq-d">7</b> days, from the approved master to every file</p></div>
     <div class="tq-e"><strong>Quality</strong><strong>Quantity</strong><strong>Speed</strong><em>And the cost?</em></div>
   </section>
@@ -200,9 +209,10 @@
 <script src="js/abcd.js?v=1223m"></script>
 <script src="js/qc.js?v=1"></script>
 <script src="js/onepic.js?v=1"></script>
-<script src="js/bill.js?v=2"></script>
-<script src="js/trio.js?v=2"></script>
-<script src="js/v3.js?v=1224b"></script>
+<script src="js/bill.js?v=3"></script>
+<script src="js/trio.js?v=3"></script>
+<script src="js/where.js?v=1"></script>
+<script src="js/v3.js?v=1224c"></script>
 <script src="js/fanout.js?v=1223c"></script>
 <script src="js/director.js?v=1223x"></script>
 <script src="js/cine.js?v=1223w"></script>

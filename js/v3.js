@@ -411,9 +411,9 @@ const sb=document.getElementById('sound');sb.onclick=()=>{soundOn=!soundOn;sb.cl
   const sw=document.querySelector('.scene.dsw');if(sw)out.push(sw);
   out.forEach(e=>{e.dataset.block='delivery';ref.after(e);ref=e;if(e.dataset.kind==='prac'){const k=e.querySelector('.kick');if(k)k.textContent='Detty December · the delivery';e.dataset.title='Media Encoder · Detty December'}});
   /* 23 Dec: right after the spot, before the brief: what it would have cost, why it could not be filmed, and with what it was made */
-  ['impossible','wall','trio','bill'].forEach(k=>{const e=document.querySelector('.scene[data-kind="'+k+'"]');if(e)brief.before(e)});
-  if(TALK){const w=document.querySelector('.scene[data-kind="wall"]'),c=document.querySelector('.scene.char[data-id="claude"]'),cr=document.querySelector('.scene[data-kind="credits"]');
-    if(w&&c)c.after(w);
+  ['trio','bill','impossible','reach'].forEach(k=>{const e=document.querySelector('.scene[data-kind="'+k+'"]');if(e)brief.before(e)});
+  {const w=document.querySelector('.scene[data-kind="wall"]'),c=document.querySelector('.scene.char[data-id="claude"]');if(w&&c)c.after(w)}
+  if(TALK){const cr=document.querySelector('.scene[data-kind="credits"]');
     if(cr){const e=document.createElement('section');e.className='scene full';e.dataset.title='What comes next';e.innerHTML='<img class="img" src="blender/stage_v06_real_hall.jpg" alt=""><div class="shade"></div><div class="copy"><div class="kick">From brief to on air</div><h2>One campaign:<br>33 days.</h2><p style="font-size:clamp(26px,3vw,60px);font-weight:900;color:var(--green)">2027: how many?</p></div>';cr.before(e)}}
   const ch=[...document.querySelectorAll('.scene.char')];ch.forEach((s,i)=>s.querySelector('.idx').textContent=String(i+1).padStart(2,'0')+' / '+String(ch.length).padStart(2,'0'))})();
 /* deck */
@@ -545,11 +545,12 @@ function enter(s){{const i=scenes.indexOf(s);wakeVids(s);wakeVids(scenes[i+1]);w
   }else if(s.dataset.kind==='credits'){L.push(creditsRun(s));
   }else if(s.dataset.kind==='trio'){L.push(trioRun(s));
   }else if(s.dataset.kind==='bill'){L.push(billRun(s));
+  }else if(s.dataset.kind==='reach'){L.push(reachRun(s));
   }else if(s.dataset.kind==='film'){
     const v=s.querySelector('video'),cap=s.querySelector('.fcap2'),rp=s.querySelector('.replay');
     const play=()=>{v.currentTime=0;v.muted=!soundOn;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});gsap.fromTo(cap,{opacity:0,y:30},{opacity:1,y:0,duration:.8,delay:.3});gsap.to(cap,{opacity:0,duration:.8,delay:3.2});gsap.set(rp,{opacity:0,pointerEvents:'none'})};
     v.onended=()=>gsap.to(rp,{opacity:1,pointerEvents:'auto',duration:.5});rp.onclick=play;v.onclick=()=>v.paused?v.play():v.pause();
-    play();L.push({kill:()=>v.pause()});
+    play();L.push({kill:()=>v.pause()});if(s.classList.contains('spot'))L.push(whereRun(s,v));
   }else if(s.dataset.kind==='impossible'){
     const v=s.querySelector('video');v.currentTime=0;v.muted=!soundOn;v.play().catch(()=>{});
     tl.from(s.querySelectorAll('.copy>*:not(ul):not(.ai)'),{opacity:0,y:30,duration:.7,stagger:.15,ease:'power3.out'},.3).from(s.querySelectorAll('.need li'),{opacity:0,x:-30,duration:.5,stagger:.25,ease:'power3.out'},1.2)

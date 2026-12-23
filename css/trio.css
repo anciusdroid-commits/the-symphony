@@ -1,8 +1,8 @@
 /* v3 · quality, quantity, speed: one shot, full screen */
 .scene.trio{padding:0;background:#000;overflow:hidden;display:block}
 .tq-w,.tq-s{position:absolute;inset:0}
-.tq-w i{position:absolute;background-size:cover;background-position:center;background-color:#0b1020}
-.tq-v{position:absolute;overflow:hidden;z-index:2}.tq-v video{width:100%;height:100%;object-fit:cover;display:block}
+.tq-v,.tq-w{position:absolute;inset:0;overflow:hidden}.tq-w{z-index:2}.tq-v video,.tq-w video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-aspect-ratio:1/1){.tq-w video,.tq-v video{object-fit:contain;background:#000}}
 .tq-s{z-index:3;background:#070a14;opacity:.25;pointer-events:none}
 .tq-b,.tq-e{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 4vw}
 .scene.trio h2{margin:0;font-size:clamp(58px,14vw,290px);line-height:.9;font-weight:900;text-transform:uppercase;color:#fff;letter-spacing:-.01em;text-shadow:0 6px 50px rgba(0,0,0,.75)}
