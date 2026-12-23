@@ -20,7 +20,7 @@ const CHARS=[
   skills:['<b>Character sheets</b> on grey — front, three-quarter, profile, close-up','<b>Keyframes</b>, cutouts, masks, vector shapes','<b>Skills</b> — nb3-higgsfield-prompt, banana-pro-director, image','<b>Photoshop MCP</b> — retouch, generative fill, upscale','<b>Logos are never generated</b> — always the official file']},
  {id:'cello',kick:'Cello',name:'Premiere',sub:'the edit',views:'cello',
   simple:'The story thread: he puts the shots in the right order so the story makes sense.',
-  skills:['<b>Premiere Pro MCP</b> — sequences, cuts, markers','<b>Cut on the beat</b> — beat map from audio-ears','<b>Racord</b> — shot / reverse shot, match cuts on movement','<b>B-roll in blocks</b>, clean returns to the speaker','<b>editor-eyes</b> — cuts, LUFS, voice vs. music, transcript']},
+  skills:['<b>Premiere Pro MCP</b> — sequences, cuts, markers','<b>Cut on the beat</b> — beat map from audio-ears','<b>Continuity</b> — shot / reverse shot, match cuts on movement','<b>B-roll in blocks</b>, clean returns to the speaker','<b>editor-eyes</b> — cuts, LUFS, voice vs. music, transcript']},
  {id:'brass',kick:'Winds & brass',name:'Suno',sub:'the music',views:'brass',
   simple:'The music. Every league, every campaign gets its own sound.',
   skills:['<b>Suno MCP</b> — create, extend, stems, covers','<b>Different music</b> for every league','<b>Mix order</b> — voice above effects above music','<b>TV loudness</b> — EBU R128, −23 LUFS']},
