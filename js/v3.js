@@ -408,7 +408,7 @@ const sb=document.getElementById('sound');sb.onclick=()=>{soundOn=!soundOn;sb.cl
   const sw=document.querySelector('.scene.dsw');if(sw)out.push(sw);
   out.forEach(e=>{e.dataset.block='delivery';ref.after(e);ref=e;if(e.dataset.kind==='prac'){const k=e.querySelector('.kick');if(k)k.textContent='Detty December · the delivery';e.dataset.title='Media Encoder · Detty December'}});
   /* 23 Dec: right after the spot, before the brief: what it would have cost, why it could not be filmed, and with what it was made */
-  ['bill','impossible','wall'].forEach(k=>{const e=document.querySelector('.scene[data-kind="'+k+'"]');if(e)brief.before(e)});
+  ['bill','impossible','trio','wall'].forEach(k=>{const e=document.querySelector('.scene[data-kind="'+k+'"]');if(e)brief.before(e)});
   const ch=[...document.querySelectorAll('.scene.char')];ch.forEach((s,i)=>s.querySelector('.idx').textContent=String(i+1).padStart(2,'0')+' / '+String(ch.length).padStart(2,'0'))})();
 /* deck */
 const scenes=[...document.querySelectorAll('.scene')];let cur=-1,busy=false;
@@ -537,6 +537,7 @@ function enter(s){{const i=scenes.indexOf(s);wakeVids(s);wakeVids(scenes[i+1]);w
     const playK=()=>{vids.forEach((v,i)=>{gsap.to(v,{opacity:i===k?1:0,duration:.6});if(i===k){v.currentTime=0;v.muted=true;v.play().catch(()=>{})}else v.pause()});stepEl.textContent=steps[k];gsap.fromTo(stepEl,{opacity:0,y:10},{opacity:1,y:0,duration:.5})};
     playK();const iv=setInterval(()=>{k=Math.min(k+1,vids.length-1);playK();if(k===vids.length-1)clearInterval(iv)},5200);L.push({kill:()=>clearInterval(iv)});
   }else if(s.dataset.kind==='credits'){L.push(creditsRun(s));
+  }else if(s.dataset.kind==='trio'){L.push(trioRun(s));
   }else if(s.dataset.kind==='bill'){L.push(billRun(s));
   }else if(s.dataset.kind==='film'){
     const v=s.querySelector('video'),cap=s.querySelector('.fcap2'),rp=s.querySelector('.replay');
