@@ -348,7 +348,7 @@ function pracScene(c,P,j,tot,kOver){
 }
 const before=document.getElementById('chars-anchor');
 /* 23 Dec · pages taken out because the ones around them say the same thing. Delete a name here to bring its page back */
-const CUT=new Set(['How we prompt now','Every screen','All together','Every credit, approved','From animatic to v77','The machine behind it','The brief','From 720p to 4K','Quality control, frame by frame']);
+const CUT=new Set(['How we prompt now','Every screen','All together','Every credit, approved','From animatic to v77','The machine behind it','The brief','From 720p to 4K','Quality control, frame by frame','From v1 to v82']);
 CHARS.forEach(c=>{PRAC[c.id]=PRAC[c.id].filter(P=>!CUT.has(P.title))});
 document.querySelectorAll('.scene[data-title]').forEach(e=>{if(CUT.has(e.dataset.title))e.remove()});
 const LATE={};CHARS.forEach(c=>PRAC[c.id].forEach(P=>{if(P.late)(LATE[P.late]=LATE[P.late]||[]).push([c,P])}));
