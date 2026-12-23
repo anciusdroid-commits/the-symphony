@@ -34,9 +34,9 @@ function fanOut(s){
      <div class="fo-u"><video src="media/dd/pb/take_6.mp4" muted loop playsinline></video><i></i><div class="fo-ul"><b>Topaz</b><span></span></div></div>
      <div class="fo-m fo-s"><video src="media/dd/pb/take_6.mp4" muted loop playsinline></video><div class="fo-ml"><b>720p</b>1280×720 · generated</div></div>
      <div class="fo-from"><b>720p</b><span>generated</span><em>Topaz ×3 ↓ 4K</em></div>
-     <video class="fo-src" src="media/dd/fmt/rf_sync_v1.mp4" muted loop playsinline preload="auto"></video>
+     <video class="fo-src" src="media/dd/fmt/rf_sync_v2.mp4" muted loop playsinline preload="auto"></video>
      <div class="fo-m m16"><div class="fo-clip"><canvas width="1280" height="720"></canvas><i class="fo-crop"></i></div><div class="fo-ml"><b>Master 16:9</b>3840×2160</div></div>
-     <div class="fo-m m9"><div class="fo-clip"><canvas width="720" height="1280"></canvas></div><b class="fo-bad">✕</b><b class="fo-good">✓</b><div class="fo-ml"><b>Master 9:16</b>2160×3840</div></div>
+     <div class="fo-m m9"><div class="fo-clip"><canvas width="720" height="1280"></canvas></div><b class="fo-bad"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></b><b class="fo-good"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 7"/></svg></b><div class="fo-ml"><b>Master 9:16</b>2160×3840</div></div>
      ${GR.map(g=>`<div class="fo-lane" data-k="${g.k}" style="--c:${g.c}"><b>${g.lab}</b><span class="n"></span><strong class="say">${g.say}</strong><em class="tc">00:00:00:00</em><small>${g.who}</small></div>`).join('')}
      <div class="fo-cap"><small></small><b></b></div>
      <div class="fo-count"><b>0</b><small>files</small></div>
@@ -106,7 +106,8 @@ function fanOut(s){
     const cw=mid16.height*.5625,crop={left:mid16.left+(mid16.width-cw)/2,top:mid16.top,width:cw,height:mid16.height};
     const rfv=$('.fo-src'),c16=m16.querySelector('canvas').getContext('2d'),c9=m9.querySelector('canvas').getContext('2d'),cropEl=$('.fo-crop'),bad=$('.fo-bad'),good=$('.fo-good'),rf={fit:0,fill:0};
     const mix=(a,b,k)=>a+(b-a)*k;
-    const draw=()=>{raf2=requestAnimationFrame(draw);if(rfv.readyState<2)return;
+    let lastK='';const draw=()=>{raf2=requestAnimationFrame(draw);if(rfv.readyState<2)return;
+      const key=rfv.currentTime+'|'+rf.fit+'|'+rf.fill;if(key===lastK)return;lastK=key;/* paint only when something changed */
       c16.drawImage(rfv,0,0,1280,720,0,0,1280,720);
       const k=rf.fit,f=rf.fill,x=mix(-777.8,-20.3,k),w=mix(2275.6,756,k),y=mix(0,395.8,k),h=mix(1280,425.2,k);
       if(f>=1){c9.drawImage(rfv,1280,0,720,1280,0,0,720,1280);return}
@@ -139,7 +140,7 @@ function fanOut(s){
     tl0.add(()=>sfx('w1'),D0-.75).to(up,{...mid16,duration:.75,ease:'expo.inOut'},D0-.75);
     tl=gsap.timeline({delay:.8+D0});
     /* 1 · the masters come out of it */
-    tl.add(()=>{sfx('push');rfv.currentTime=0;rfv.play().catch(()=>{})},0).to(m16,{opacity:1,duration:.7,ease:'power2.inOut'},0).set(up,{opacity:0},.75);
+    tl.add(()=>{sfx('push');if(rfv.paused)rfv.play().catch(()=>{})},0).to(m16,{opacity:1,duration:.7,ease:'power2.inOut'},0).set(up,{opacity:0},.75);
     cap(.3,'Cut and finished in After Effects','The 16:9 master');
     /* 1b · 16:9 → 9:16. A straight crop first: the title is cut */
     tl.add(()=>sfx('w3'),1.9).to(cropEl,{opacity:1,duration:.25},1.9).to(cropEl,{left:(50-15.82)+'%',width:'31.64%',duration:.9,ease:'expo.inOut'},1.9);

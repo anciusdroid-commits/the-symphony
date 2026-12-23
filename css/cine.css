@@ -110,3 +110,8 @@ body.ui-idle{cursor:none}
 .fus-rain .fb.g i{background:linear-gradient(90deg,#8ab4ff,#c58af9);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* smooth slow motion: these move a few px a second, so they live on their own GPU layer (no pixel-stepping) */
 .ci .ci-cond,.ci .ci-bg,.char .bigname,.char .left,.char .fig img,.full .img{will-change:transform;backface-visibility:hidden}
+
+/* light mode, switched on by cine.js when the computer can't keep up */
+body.lite #amb,body.lite #ambv,body.lite #grain{display:none!important}
+body.lite .fanout .fo-m,body.lite .fanout .fo-i,body.lite .fanout .fo-u,body.lite .upscale .up-v{box-shadow:none!important}
+body.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

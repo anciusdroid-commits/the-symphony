@@ -100,3 +100,4 @@
 .fanout .fo-good{background:#00DA74;color:#06120c}
 .fanout .m9.cut .fo-ml{visibility:hidden}
 .fo-portrait .fo-bad,.fo-portrait .fo-good{width:34px;height:34px;line-height:34px;font-size:19px;left:-17px;top:-17px}
+.fanout .fo-bad svg,.fanout .fo-good svg{width:62%;height:62%;position:absolute;left:19%;top:19%;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}

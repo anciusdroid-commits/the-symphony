@@ -258,6 +258,10 @@ let busySince=0;setInterval(()=>{if(busy){if(!busySince)busySince=Date.now();els
 /* idle: the controls fade away when nobody touches the mouse */
 let idleT=0;const wake=()=>{body.classList.remove('ui-idle');clearTimeout(idleT);idleT=setTimeout(()=>body.classList.add('ui-idle'),2500)};
 addEventListener('mousemove',wake,{passive:true});addEventListener('pointerdown',wake,{passive:true});wake();
+/* a busy or slow computer: if the page can't hold 45 pictures a second for 3 seconds, the decoration goes, the content stays */
+(()=>{let last=0,n=0,t0=0,slow=0;const f=t=>{if(body.classList.contains('lite'))return;requestAnimationFrame(f);const d=t-last;last=t;
+  if(document.hidden||d>400){n=0;t0=t;slow=0;return}/* hidden or covered window: not a slow one */
+  n++;if(t-t0>=1000){const fps=n*1000/(t-t0);slow=fps<45?slow+1:0;n=0;t0=t;if(slow>=3)body.classList.add('lite')}};requestAnimationFrame(f)})();
 /* first paint */
 paintActs(cur<0?0:cur);letterbox(isCine(scenes[cur]));introEnter();
 })();
