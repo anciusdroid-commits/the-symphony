@@ -351,6 +351,9 @@ function pracScene(c,P,j,tot,kOver){
 const before=document.getElementById('chars-anchor');
 /* 23 Dec · pages taken out because the ones around them say the same thing. Delete a name here to bring its page back */
 const CUT=new Set(['How we prompt now','Every screen','All together','Every credit, approved','From animatic to v77','The machine behind it','The brief','From 720p to 4K','Quality control, frame by frame','From v1 to v82','Six steps, one shot','The result','Where it all comes together']);
+/* ?talk: the shorter cut for a room that does not make video. The full site stays as it is */
+const TALK=/[?&]talk\b/.test(location.search);
+if(TALK)['Three masters, every cut','Every city, its own folder','The structure: ABCD','The camera, before the picture','One prompt, built block by block'].forEach(t=>CUT.add(t));
 CHARS.forEach(c=>{PRAC[c.id]=PRAC[c.id].filter(P=>!CUT.has(P.title))});
 document.querySelectorAll('.scene[data-title]').forEach(e=>{if(CUT.has(e.dataset.title))e.remove()});
 const LATE={};CHARS.forEach(c=>PRAC[c.id].forEach(P=>{if(P.late)(LATE[P.late]=LATE[P.late]||[]).push([c,P])}));
@@ -409,6 +412,9 @@ const sb=document.getElementById('sound');sb.onclick=()=>{soundOn=!soundOn;sb.cl
   out.forEach(e=>{e.dataset.block='delivery';ref.after(e);ref=e;if(e.dataset.kind==='prac'){const k=e.querySelector('.kick');if(k)k.textContent='Detty December · the delivery';e.dataset.title='Media Encoder · Detty December'}});
   /* 23 Dec: right after the spot, before the brief: what it would have cost, why it could not be filmed, and with what it was made */
   ['impossible','wall','trio','bill'].forEach(k=>{const e=document.querySelector('.scene[data-kind="'+k+'"]');if(e)brief.before(e)});
+  if(TALK){const w=document.querySelector('.scene[data-kind="wall"]'),c=document.querySelector('.scene.char[data-id="claude"]'),cr=document.querySelector('.scene[data-kind="credits"]');
+    if(w&&c)c.after(w);
+    if(cr){const e=document.createElement('section');e.className='scene full';e.dataset.title='What comes next';e.innerHTML='<img class="img" src="blender/stage_v06_real_hall.jpg" alt=""><div class="shade"></div><div class="copy"><div class="kick">From brief to on air</div><h2>One campaign:<br>33 days.</h2><p style="font-size:clamp(26px,3vw,60px);font-weight:900;color:var(--green)">2027: how many?</p></div>';cr.before(e)}}
   const ch=[...document.querySelectorAll('.scene.char')];ch.forEach((s,i)=>s.querySelector('.idx').textContent=String(i+1).padStart(2,'0')+' / '+String(ch.length).padStart(2,'0'))})();
 /* deck */
 const scenes=[...document.querySelectorAll('.scene')];let cur=-1,busy=false;
