@@ -6,7 +6,7 @@ const body=document.body;
 
 /* ---------- SFX: Web Audio, every transition (earshot, audio/cine) ---------- */
 const AC=new (window.AudioContext||window.webkitAudioContext)();const BUF={};
-const GAIN={w1:1,w2:.8,w3:.65,act:.75,push:.9,detail:.6,curtain:1.25,curtain_down:1.1,tick:.55,rise:.7};let MASTER=.5,sfxOn=true;window.cineAC=AC;
+const GAIN={w1:1,w2:.8,w3:.65,act:.75,push:.9,detail:.6,curtain:1.25,curtain_down:1.1,tick:.55,rise:.7,tq1:.8,tq2:.85,tq3:.9,tq4:.8,tq5:.9};let MASTER=.5,sfxOn=true;window.cineAC=AC;
 Object.keys(GAIN).forEach(n=>fetch('audio/cine/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{}));
 function sfx(n,at=0){if(!sfxOn||!BUF[n])return;if(AC.state!=='running')AC.resume();const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[n];g.gain.value=MASTER*GAIN[n];s.connect(g).connect(AC.destination);s.start(AC.currentTime+at)}
 window.cineSfx=sfx;
